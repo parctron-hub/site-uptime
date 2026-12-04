@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T04:00:01Z",
+ "generated": "2026-12-04T04:30:00Z",
  "interval_min": 30,
  "rules": {
   "min_bytes": 5000,
@@ -17,23 +17,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 2326,
-    "bytes": 483750,
+    "ms": 3710,
+    "bytes": 483775,
     "err": "",
-    "t": "2026-12-04T04:00:01Z"
+    "t": "2026-12-04T04:30:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 99.2,
    "uptime_30d": 96.43,
-   "avg_ms_24h": 2372,
+   "avg_ms_24h": 2396,
    "strip": [
-    [
-     "2026-12-03T07:00:00Z",
-     "up",
-     2374,
-     200,
-     ""
-    ],
     [
      "2026-12-03T07:30:00Z",
      "up",
@@ -362,6 +355,13 @@
      2326,
      200,
      ""
+    ],
+    [
+     "2026-12-04T04:30:00Z",
+     "up",
+     3710,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -447,23 +447,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 2544,
-    "bytes": 353018,
+    "ms": 2406,
+    "bytes": 353003,
     "err": "",
-    "t": "2026-12-04T04:00:01Z"
+    "t": "2026-12-04T04:30:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
    "uptime_30d": 98.72,
-   "avg_ms_24h": 3070,
+   "avg_ms_24h": 3058,
    "strip": [
-    [
-     "2026-12-03T07:00:00Z",
-     "slow",
-     6439,
-     200,
-     ""
-    ],
     [
      "2026-12-03T07:30:00Z",
      "up",
@@ -792,6 +785,13 @@
      2544,
      200,
      ""
+    ],
+    [
+     "2026-12-04T04:30:00Z",
+     "up",
+     2406,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -863,23 +863,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3423,
+    "ms": 3648,
     "bytes": 827705,
     "err": "",
-    "t": "2026-12-04T04:00:01Z"
+    "t": "2026-12-04T04:30:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
-   "uptime_30d": 79.16,
+   "uptime_30d": 79.18,
    "avg_ms_24h": 3628,
    "strip": [
-    [
-     "2026-12-03T07:00:00Z",
-     "up",
-     3292,
-     200,
-     ""
-    ],
     [
      "2026-12-03T07:30:00Z",
      "up",
@@ -1208,6 +1201,13 @@
      3423,
      200,
      ""
+    ],
+    [
+     "2026-12-04T04:30:00Z",
+     "up",
+     3648,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -1244,23 +1244,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 4303,
+    "ms": 4192,
     "bytes": 770399,
     "err": "",
-    "t": "2026-12-04T04:00:01Z"
+    "t": "2026-12-04T04:30:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
-   "uptime_30d": 69.99,
-   "avg_ms_24h": 4597,
+   "uptime_30d": 70.01,
+   "avg_ms_24h": 4589,
    "strip": [
-    [
-     "2026-12-03T07:00:00Z",
-     "up",
-     4323,
-     200,
-     ""
-    ],
     [
      "2026-12-03T07:30:00Z",
      "up",
@@ -1589,6 +1582,13 @@
      4303,
      200,
      ""
+    ],
+    [
+     "2026-12-04T04:30:00Z",
+     "up",
+     4192,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -1618,23 +1618,16 @@
     "state": "down",
     "attempts": 2,
     "code": 0,
-    "ms": 723,
+    "ms": 1853,
     "bytes": 0,
     "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
-    "t": "2026-12-04T04:00:01Z"
+    "t": "2026-12-04T04:30:00Z"
    },
    "uptime_24h": 0.0,
    "uptime_7d": 0.0,
    "uptime_30d": 0.0,
    "avg_ms_24h": null,
    "strip": [
-    [
-     "2026-12-03T07:00:00Z",
-     "down",
-     276,
-     0,
-     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-    ],
     [
      "2026-12-03T07:30:00Z",
      "down",
@@ -1963,13 +1956,20 @@
      723,
      0,
      "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+    ],
+    [
+     "2026-12-04T04:30:00Z",
+     "down",
+     1853,
+     0,
+     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
     ]
    ],
    "incidents": [
     {
      "start": "2026-11-06T06:50:35Z",
-     "end": "2026-12-04T04:00:01Z",
-     "checks": 1479,
+     "end": "2026-12-04T04:30:00Z",
+     "checks": 1480,
      "err": "<urlopen error [Errno -2] Name or service not known>",
      "resolved": false
     }
@@ -1985,23 +1985,16 @@
     "state": "down",
     "attempts": 2,
     "code": 0,
-    "ms": 490,
+    "ms": 654,
     "bytes": 0,
     "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
-    "t": "2026-12-04T04:00:01Z"
+    "t": "2026-12-04T04:30:00Z"
    },
    "uptime_24h": 0.0,
    "uptime_7d": 0.0,
    "uptime_30d": 0.0,
    "avg_ms_24h": null,
    "strip": [
-    [
-     "2026-12-03T07:00:00Z",
-     "down",
-     548,
-     0,
-     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-    ],
     [
      "2026-12-03T07:30:00Z",
      "down",
@@ -2330,13 +2323,20 @@
      490,
      0,
      "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+    ],
+    [
+     "2026-12-04T04:30:00Z",
+     "down",
+     654,
+     0,
+     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
     ]
    ],
    "incidents": [
     {
      "start": "2026-11-06T06:50:35Z",
-     "end": "2026-12-04T04:00:01Z",
-     "checks": 1479,
+     "end": "2026-12-04T04:30:00Z",
+     "checks": 1480,
      "err": "таймаут 30 с",
      "resolved": false
     }
