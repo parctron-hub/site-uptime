@@ -9188,3 +9188,9 @@
 {"site": "csb-fenix", "state": "up", "attempts": 1, "code": 200, "ms": 4373, "bytes": 770335, "err": "", "t": "2026-12-05T02:30:00Z"}
 {"site": "fenix-siz", "state": "up", "attempts": 1, "code": 200, "ms": 2075, "bytes": 353018, "err": "", "t": "2026-12-05T02:30:00Z"}
 {"site": "ncarus", "state": "up", "attempts": 1, "code": 200, "ms": 3289, "bytes": 827705, "err": "", "t": "2026-12-05T02:30:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 2, "code": 0, "ms": 30473, "bytes": 0, "err": "таймаут 30 с", "t": "2026-12-05T03:00:00Z"}
+{"site": "check-centrfenix", "state": "down", "attempts": 2, "code": 0, "ms": 590, "bytes": 0, "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f", "t": "2026-12-05T03:00:00Z"}
+{"site": "check-fenix-siz", "state": "down", "attempts": 2, "code": 0, "ms": 499, "bytes": 0, "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f", "t": "2026-12-05T03:00:00Z"}
+{"site": "csb-fenix", "state": "up", "attempts": 1, "code": 200, "ms": 4305, "bytes": 770335, "err": "", "t": "2026-12-05T03:00:00Z"}
+{"site": "fenix-siz", "state": "up", "attempts": 1, "code": 200, "ms": 2243, "bytes": 353038, "err": "", "t": "2026-12-05T03:00:00Z"}
+{"site": "ncarus", "state": "up", "attempts": 1, "code": 200, "ms": 3255, "bytes": 827705, "err": "", "t": "2026-12-05T03:00:00Z"}
