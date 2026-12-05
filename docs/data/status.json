@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T21:30:00Z",
+ "generated": "2026-12-05T22:00:01Z",
  "interval_min": 30,
  "rules": {
   "min_bytes": 5000,
@@ -17,23 +17,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1804,
-    "bytes": 483843,
+    "ms": 1797,
+    "bytes": 483863,
     "err": "",
-    "t": "2026-12-05T21:30:00Z"
+    "t": "2026-12-05T22:00:01Z"
    },
-   "uptime_24h": 47.27,
-   "uptime_7d": 88.8,
-   "uptime_30d": 94.27,
-   "avg_ms_24h": 2466,
+   "uptime_24h": 50.0,
+   "uptime_7d": 88.74,
+   "uptime_30d": 94.28,
+   "avg_ms_24h": 2441,
    "strip": [
-    [
-     "2026-12-05T00:30:00Z",
-     "down",
-     30668,
-     0,
-     "таймаут 30 с"
-    ],
     [
      "2026-12-05T01:00:00Z",
      "down",
@@ -362,6 +355,13 @@
      1804,
      200,
      ""
+    ],
+    [
+     "2026-12-05T22:00:01Z",
+     "up",
+     1797,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -441,29 +441,22 @@
    "id": "fenix-siz",
    "name": "fenix-siz.ru",
    "url": "https://fenix-siz.ru/",
-   "state": "up",
+   "state": "slow",
    "last": {
     "site": "fenix-siz",
-    "state": "up",
+    "state": "slow",
     "attempts": 1,
     "code": 200,
-    "ms": 2674,
-    "bytes": 353000,
+    "ms": 6422,
+    "bytes": 352993,
     "err": "",
-    "t": "2026-12-05T21:30:00Z"
+    "t": "2026-12-05T22:00:01Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
    "uptime_30d": 98.92,
-   "avg_ms_24h": 3639,
+   "avg_ms_24h": 3747,
    "strip": [
-    [
-     "2026-12-05T00:30:00Z",
-     "up",
-     2582,
-     200,
-     ""
-    ],
     [
      "2026-12-05T01:00:00Z",
      "up",
@@ -792,6 +785,13 @@
      2674,
      200,
      ""
+    ],
+    [
+     "2026-12-05T22:00:01Z",
+     "slow",
+     6422,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -863,23 +863,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3359,
+    "ms": 3715,
     "bytes": 827705,
     "err": "",
-    "t": "2026-12-05T21:30:00Z"
+    "t": "2026-12-05T22:00:01Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
-   "uptime_30d": 80.53,
-   "avg_ms_24h": 3560,
+   "uptime_30d": 80.55,
+   "avg_ms_24h": 3568,
    "strip": [
-    [
-     "2026-12-05T00:30:00Z",
-     "up",
-     3823,
-     200,
-     ""
-    ],
     [
      "2026-12-05T01:00:00Z",
      "up",
@@ -1208,6 +1201,13 @@
      3359,
      200,
      ""
+    ],
+    [
+     "2026-12-05T22:00:01Z",
+     "up",
+     3715,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -1238,29 +1238,22 @@
    "id": "csb-fenix",
    "name": "csb-fenix.ru",
    "url": "https://csb-fenix.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "csb-fenix",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 5145,
+    "ms": 4497,
     "bytes": 770335,
     "err": "",
-    "t": "2026-12-05T21:30:00Z"
+    "t": "2026-12-05T22:00:01Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
-   "uptime_30d": 71.88,
-   "avg_ms_24h": 4585,
+   "uptime_30d": 71.9,
+   "avg_ms_24h": 4589,
    "strip": [
-    [
-     "2026-12-05T00:30:00Z",
-     "up",
-     4630,
-     200,
-     ""
-    ],
     [
      "2026-12-05T01:00:00Z",
      "up",
@@ -1589,6 +1582,13 @@
      5145,
      200,
      ""
+    ],
+    [
+     "2026-12-05T22:00:01Z",
+     "up",
+     4497,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -1618,23 +1618,16 @@
     "state": "down",
     "attempts": 2,
     "code": 0,
-    "ms": 625,
+    "ms": 903,
     "bytes": 0,
     "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
-    "t": "2026-12-05T21:30:00Z"
+    "t": "2026-12-05T22:00:01Z"
    },
    "uptime_24h": 0.0,
    "uptime_7d": 0.0,
    "uptime_30d": 0.0,
    "avg_ms_24h": null,
    "strip": [
-    [
-     "2026-12-05T00:30:00Z",
-     "down",
-     501,
-     0,
-     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-    ],
     [
      "2026-12-05T01:00:00Z",
      "down",
@@ -1963,13 +1956,20 @@
      625,
      0,
      "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+    ],
+    [
+     "2026-12-05T22:00:01Z",
+     "down",
+     903,
+     0,
+     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
     ]
    ],
    "incidents": [
     {
      "start": "2026-11-06T06:50:35Z",
-     "end": "2026-12-05T21:30:00Z",
-     "checks": 1571,
+     "end": "2026-12-05T22:00:01Z",
+     "checks": 1572,
      "err": "<urlopen error [Errno -2] Name or service not known>",
      "resolved": false
     }
@@ -1985,23 +1985,16 @@
     "state": "down",
     "attempts": 2,
     "code": 0,
-    "ms": 634,
+    "ms": 552,
     "bytes": 0,
     "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
-    "t": "2026-12-05T21:30:00Z"
+    "t": "2026-12-05T22:00:01Z"
    },
    "uptime_24h": 0.0,
    "uptime_7d": 0.0,
    "uptime_30d": 0.0,
    "avg_ms_24h": null,
    "strip": [
-    [
-     "2026-12-05T00:30:00Z",
-     "down",
-     647,
-     0,
-     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-    ],
     [
      "2026-12-05T01:00:00Z",
      "down",
@@ -2330,13 +2323,20 @@
      634,
      0,
      "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+    ],
+    [
+     "2026-12-05T22:00:01Z",
+     "down",
+     552,
+     0,
+     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
     ]
    ],
    "incidents": [
     {
      "start": "2026-11-06T06:50:35Z",
-     "end": "2026-12-05T21:30:00Z",
-     "checks": 1571,
+     "end": "2026-12-05T22:00:01Z",
+     "checks": 1572,
      "err": "таймаут 30 с",
      "resolved": false
     }
