@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T06:30:59Z",
+ "generated": "2026-12-08T07:00:00Z",
  "interval_min": 30,
  "rules": {
   "min_bytes": 5000,
@@ -11,29 +11,22 @@
    "id": "centrfenix",
    "name": "centrfenix.ru",
    "url": "https://centrfenix.ru/",
-   "state": "up",
+   "state": "slow",
    "last": {
     "site": "centrfenix",
-    "state": "up",
-    "attempts": 1,
+    "state": "slow",
+    "attempts": 2,
     "code": 200,
-    "ms": 1859,
+    "ms": 27328,
     "bytes": 485909,
     "err": "",
-    "t": "2026-12-08T06:30:59Z"
+    "t": "2026-12-08T07:00:00Z"
    },
-   "uptime_24h": 98.15,
-   "uptime_7d": 88.5,
-   "uptime_30d": 94.65,
-   "avg_ms_24h": 2180,
+   "uptime_24h": 98.18,
+   "uptime_7d": 88.53,
+   "uptime_30d": 94.66,
+   "avg_ms_24h": 2646,
    "strip": [
-    [
-     "2026-12-07T09:30:01Z",
-     "up",
-     1792,
-     200,
-     ""
-    ],
     [
      "2026-12-07T10:00:01Z",
      "up",
@@ -362,6 +355,13 @@
      1859,
      200,
      ""
+    ],
+    [
+     "2026-12-08T07:00:00Z",
+     "slow",
+     27328,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -447,23 +447,16 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3104,
-    "bytes": 353030,
+    "ms": 2019,
+    "bytes": 353038,
     "err": "",
-    "t": "2026-12-08T06:30:59Z"
+    "t": "2026-12-08T07:00:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 99.73,
    "uptime_30d": 99.18,
-   "avg_ms_24h": 3717,
+   "avg_ms_24h": 3686,
    "strip": [
-    [
-     "2026-12-07T09:30:01Z",
-     "up",
-     2583,
-     200,
-     ""
-    ],
     [
      "2026-12-07T10:00:01Z",
      "slow",
@@ -792,6 +785,13 @@
      3104,
      200,
      ""
+    ],
+    [
+     "2026-12-08T07:00:00Z",
+     "up",
+     2019,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -864,29 +864,22 @@
    "id": "ncarus",
    "name": "ncarus.ru",
    "url": "https://ncarus.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "ncarus",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 5689,
+    "ms": 3619,
     "bytes": 827705,
     "err": "",
-    "t": "2026-12-08T06:30:59Z"
+    "t": "2026-12-08T07:00:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
-   "uptime_30d": 87.61,
-   "avg_ms_24h": 3354,
+   "uptime_30d": 87.62,
+   "avg_ms_24h": 3358,
    "strip": [
-    [
-     "2026-12-07T09:30:01Z",
-     "up",
-     3584,
-     200,
-     ""
-    ],
     [
      "2026-12-07T10:00:01Z",
      "up",
@@ -1215,6 +1208,13 @@
      5689,
      200,
      ""
+    ],
+    [
+     "2026-12-08T07:00:00Z",
+     "up",
+     3619,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -1245,29 +1245,22 @@
    "id": "csb-fenix",
    "name": "csb-fenix.ru",
    "url": "https://csb-fenix.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "csb-fenix",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 5321,
+    "ms": 4687,
     "bytes": 770335,
     "err": "",
-    "t": "2026-12-08T06:30:59Z"
+    "t": "2026-12-08T07:00:00Z"
    },
    "uptime_24h": 100.0,
    "uptime_7d": 100.0,
-   "uptime_30d": 79.06,
-   "avg_ms_24h": 4442,
+   "uptime_30d": 79.07,
+   "avg_ms_24h": 4446,
    "strip": [
-    [
-     "2026-12-07T09:30:01Z",
-     "up",
-     4620,
-     200,
-     ""
-    ],
     [
      "2026-12-07T10:00:01Z",
      "up",
@@ -1596,6 +1589,13 @@
      5321,
      200,
      ""
+    ],
+    [
+     "2026-12-08T07:00:00Z",
+     "up",
+     4687,
+     200,
+     ""
     ]
    ],
    "incidents": [
@@ -1625,23 +1625,16 @@
     "state": "down",
     "attempts": 2,
     "code": 0,
-    "ms": 641,
+    "ms": 554,
     "bytes": 0,
     "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
-    "t": "2026-12-08T06:30:59Z"
+    "t": "2026-12-08T07:00:00Z"
    },
    "uptime_24h": 0.0,
    "uptime_7d": 0.0,
    "uptime_30d": 0.0,
    "avg_ms_24h": null,
    "strip": [
-    [
-     "2026-12-07T09:30:01Z",
-     "down",
-     423,
-     0,
-     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-    ],
     [
      "2026-12-07T10:00:01Z",
      "down",
@@ -1970,13 +1963,20 @@
      641,
      0,
      "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+    ],
+    [
+     "2026-12-08T07:00:00Z",
+     "down",
+     554,
+     0,
+     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
     ]
    ],
    "incidents": [
     {
      "start": "2026-11-06T06:50:35Z",
-     "end": "2026-12-08T06:30:59Z",
-     "checks": 1698,
+     "end": "2026-12-08T07:00:00Z",
+     "checks": 1699,
      "err": "<urlopen error [Errno -2] Name or service not known>",
      "resolved": false
     }
@@ -1992,23 +1992,16 @@
     "state": "down",
     "attempts": 2,
     "code": 0,
-    "ms": 650,
+    "ms": 633,
     "bytes": 0,
     "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
-    "t": "2026-12-08T06:30:59Z"
+    "t": "2026-12-08T07:00:00Z"
    },
    "uptime_24h": 0.0,
    "uptime_7d": 0.0,
    "uptime_30d": 0.0,
    "avg_ms_24h": null,
    "strip": [
-    [
-     "2026-12-07T09:30:01Z",
-     "down",
-     405,
-     0,
-     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-    ],
     [
      "2026-12-07T10:00:01Z",
      "down",
@@ -2337,13 +2330,20 @@
      650,
      0,
      "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+    ],
+    [
+     "2026-12-08T07:00:00Z",
+     "down",
+     633,
+     0,
+     "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
     ]
    ],
    "incidents": [
     {
      "start": "2026-11-06T06:50:35Z",
-     "end": "2026-12-08T06:30:59Z",
-     "checks": 1698,
+     "end": "2026-12-08T07:00:00Z",
+     "checks": 1699,
      "err": "таймаут 30 с",
      "resolved": false
     }
