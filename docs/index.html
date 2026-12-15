@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#020503">
 <title>Доступность сайтов</title>
 <link rel="icon" id="fav" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
-/* Вариант оформления: ?v=a1 | a2 | b | c | m | an. Пока идёт выбор — все в одном файле. */
-const V = (new URLSearchParams(location.search).get('v') || 'a1').toLowerCase();
-document.documentElement.dataset.v = ['a1','a2','b','c','m','an'].includes(V) ? V : 'a1';
+/* Оформление: по умолчанию «матрица» (выбор пользователя 15.12.2026, «пока»). Остальные варианты
+   оставлены и открываются адресом ?v=a1 | a2 | b | c | an — чтобы сменить, достаточно поменять 'm' ниже. */
+const V = (new URLSearchParams(location.search).get('v') || 'm').toLowerCase();
+document.documentElement.dataset.v = ['a1','a2','b','c','m','an'].includes(V) ? V : 'm';
 const FONTS = {a1:'Onest:wght@400;500;600;700&family=Unbounded:wght@500;600', a2:'Onest:wght@400;500;600;700&family=Unbounded:wght@500;600',
                b:'Exo+2:wght@400;500;600;700', c:'Shantell+Sans:wght@400;500;600;700',
                m:'JetBrains+Mono:wght@400;500;700', an:'Lora:wght@400;500;600&family=Poppins:wght@500;600&family=Montserrat:wght@500;600'};
