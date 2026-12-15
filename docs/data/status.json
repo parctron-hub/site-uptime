@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T15:30:00Z",
+ "generated": "2026-12-15T15:30:25Z",
  "interval_min": 30,
  "fast_sec": 60,
  "rules": {
@@ -296,13 +296,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1339,
-    "bytes": 476700,
+    "ms": 1658,
+    "bytes": 476671,
     "err": "",
-    "t": "2026-12-15T15:30:00Z"
+    "t": "2026-12-15T15:30:25Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2537,
+   "avg_ms_24h": 2540,
    "down": [
     0,
     0,
@@ -703,13 +703,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1504,
-    "bytes": 352986,
+    "ms": 1921,
+    "bytes": 352978,
     "err": "",
-    "t": "2026-12-15T15:30:00Z"
+    "t": "2026-12-15T15:30:25Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2892,
+   "avg_ms_24h": 2889,
    "down": [
     0,
     0,
@@ -977,13 +977,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3154,
+    "ms": 4523,
     "bytes": 766393,
     "err": "",
-    "t": "2026-12-15T15:30:00Z"
+    "t": "2026-12-15T15:30:25Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3275,
+   "avg_ms_24h": 3299,
    "down": [
     0,
     0,
@@ -1210,19 +1210,19 @@
    "id": "csb-fenix",
    "name": "csb-fenix.ru",
    "url": "https://csb-fenix.ru/",
-   "state": "up",
+   "state": "slow",
    "last": {
     "site": "csb-fenix",
-    "state": "up",
+    "state": "slow",
     "attempts": 1,
     "code": 200,
-    "ms": 4006,
+    "ms": 5329,
     "bytes": 771583,
     "err": "",
-    "t": "2026-12-15T15:30:00Z"
+    "t": "2026-12-15T15:30:25Z"
    },
    "down_since": null,
-   "avg_ms_24h": 4554,
+   "avg_ms_24h": 4569,
    "down": [
     0,
     0,
@@ -1448,13 +1448,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1431,
+    "ms": 1682,
     "bytes": 312151,
     "err": "",
-    "t": "2026-12-15T15:30:00Z"
+    "t": "2026-12-15T15:30:25Z"
    },
    "down_since": null,
-   "avg_ms_24h": 1347,
+   "avg_ms_24h": 1377,
    "down": [
     0,
     0,
@@ -1637,7 +1637,7 @@
     0,
     0,
     0,
-    247
+    248
    ],
    "incidents": []
   }
