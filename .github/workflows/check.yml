@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Проверять сайты каждые 30 минут и коммитить результат
+      - name: Проверять сайты каждые 30 минут (упавшие — каждую минуту) и коммитить результат
         env:
           # Settings → Secrets and variables → Actions; без них Telegram просто молчит
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -41,25 +41,40 @@ jobs:
         run: |
           git config user.name "uptime-bot"
           git config user.email "uptime-bot@users.noreply.github.com"
-          for i in $(seq 1 "$ROUNDS"); do
-            echo "=== проверка $i из $ROUNDS, $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git pull -q --rebase origin main || true
-            python check.py
+          save() {   # закоммитить и отправить docs/data, если там что-то изменилось
             git add docs/data
             if git diff --cached --quiet; then
               echo "изменений нет"
-            else
-              # без [skip ci]: он бы отменил сборку GitHub Pages, табло перестало бы обновляться;
-              # петли нет — workflow не запускается по push
-              git commit -q -m "проверка $(date -u +'%Y-%m-%d %H:%M') UTC"
-              git pull -q --rebase origin main
-              git push -q || { sleep 20; git pull -q --rebase origin main; git push -q; }
+              return 0
             fi
+            # без [skip ci]: он бы отменил сборку GitHub Pages, табло перестало бы обновляться;
+            # петли нет — workflow не запускается по push
+            git commit -q -m "$1 $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull -q --rebase origin main
+            git push -q || { sleep 20; git pull -q --rebase origin main; git push -q; }
+          }
+          for i in $(seq 1 "$ROUNDS"); do
+            echo "=== проверка $i из $ROUNDS, $(date -u +'%Y-%m-%d %H:%M') UTC"
+            # --autostash: в рабочей папке могут лежать ещё не отправленные минутные перепроверки
+            git pull -q --rebase --autostash origin main || true
+            python check.py
+            save "проверка"
             if [ "$i" -lt "$ROUNDS" ]; then
+              next=$(( ($(date +%s) / 1800 + 1) * 1800 ))   # ближайшая граница :00 или :30
+              # Упавший сайт перепроверяется раз в минуту (15.12.2026). Коммит — только когда
+              # сайт поднялся: сборок Pages немного, а минутные строки без смены состояния
+              # уходят со следующей обычной проверкой.
+              while true; do
+                code=0
+                python check.py --watch-until "$next" || code=$?
+                [ "$code" -eq 11 ] || break
+                save "проверка (сайт поднялся)"
+              done
               now=$(date +%s)
-              next=$(( (now / 1800 + 1) * 1800 ))   # ближайшая граница :00 или :30
-              echo "сплю $(( next - now )) с до $(date -u -d @$next +'%H:%M') UTC"
-              sleep $(( next - now ))
+              if [ "$next" -gt "$now" ]; then
+                echo "сплю $(( next - now )) с до $(date -u -d @$next +'%H:%M') UTC"
+                sleep $(( next - now ))
+              fi
             fi
           done
 

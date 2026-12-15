@@ -4,132 +4,377 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E131D" media="(prefers-color-scheme: dark)">
 <title>Доступность сайтов</title>
+<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%2310C28A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --surface:#fcfcfb; --card:#ffffff; --ink:#1b1b1a; --ink-2:#55554f; --ink-3:#8a8a82;
-    --line:#e6e6e1; --good:#0ca30c; --warn:#fab219; --crit:#d03b3b; --none:#d9d9d3;
+    --bg:#EEF1F6; --card:#FFFFFF; --well:#F4F6FA; --ink:#172033; --ink2:#5D6880; --ink3:#97A1B5; --line:#E6EAF1;
+    --ok:#10C28A; --ok-soft:#DCF6EC; --ok-ink:#0A7354;
+    --bad:#FF5A5F; --bad-soft:#FFE3E3; --bad-mid:#FFA3A5; --bad-ink:#B0242A; --bad-deep:#6E1216;
+    --slow:#F4B43A; --slow-soft:#FFF1D2; --slow-ink:#8A5A00;
+    --none:#E2E6EE;
+    --shadow:0 1px 2px rgba(23,32,51,.04), 0 14px 34px -14px rgba(23,32,51,.14);
+    --display:"Unbounded","Onest",system-ui,sans-serif;
+    --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E131D; --card:#171D2B; --well:#1E2535; --ink:#EEF2FA; --ink2:#A5AFC5; --ink3:#6D7890; --line:#262F43;
+      --ok:#19CF96; --ok-soft:#12382E; --ok-ink:#6FE3BF;
+      --bad:#FF666B; --bad-soft:#40202A; --bad-mid:#8A3038; --bad-ink:#FF9EA1; --bad-deep:#FFE1E2;
+      --slow:#F4B43A; --slow-soft:#3B3017; --slow-ink:#F7CF7C;
+      --none:#262F43;
+      --shadow:0 1px 2px rgba(0,0,0,.3);
+    }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--surface);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 48px}
-  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
-  h1{font-size:22px;margin:0;font-weight:650}
-  .meta{color:var(--ink-2);font-size:14px}
-  .meta b{color:var(--ink);font-weight:600}
-  .summary{display:flex;gap:10px;align-items:center;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:16px}
-  .summary .dot{width:12px;height:12px;border-radius:50%;flex:none}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px}
-  @media (max-width:520px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-  .site{font-size:18px;font-weight:650}
-  .site a{color:inherit;text-decoration:none}
-  .site a:hover{text-decoration:underline}
-  .badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
-  .badge .ico{font-size:12px;line-height:1}
-  .up{color:#006300;background:#e8f6e8;border-color:#bfe5bf}
-  .slow{color:#6b4a00;background:#fff4d6;border-color:#f4dd9a}
-  .down{color:#8c1d1d;background:#fbe7e7;border-color:#f0bcbc}
-  .unknown{color:var(--ink-2);background:#f1f1ee;border-color:var(--line)}
-  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px}
-  .kv div{background:#f6f6f3;border-radius:8px;padding:8px 10px}
-  .kv .l{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
-  .kv .v{font-size:17px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
-  .kv .v small{font-size:12px;color:var(--ink-3);font-weight:500}
-  .strip{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;height:26px}
-  .strip i{display:block;border-radius:3px;background:var(--none);cursor:default}
-  .strip i.up{background:var(--good)} .strip i.slow{background:var(--warn)} .strip i.down{background:var(--crit)}
-  .strip i:hover{outline:2px solid var(--ink);outline-offset:1px}
-  .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:4px}
-  .inc{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink-2)}
-  .inc li{padding:4px 0;border-top:1px dashed var(--line)}
-  .inc li b{color:var(--ink);font-weight:600}
-  .inc li.open b{color:#8c1d1d}
-  details summary{cursor:pointer;color:var(--ink-2);font-size:13.5px;margin-top:10px}
-  footer{margin-top:28px;color:var(--ink-3);font-size:13px;line-height:1.5}
-  footer code{background:#f1f1ee;padding:1px 5px;border-radius:4px;font-size:12px}
-  #err{display:none;background:#fbe7e7;color:#8c1d1d;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);font-variant-numeric:tabular-nums}
+  button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 40px}
+
+  /* шапка */
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+  .brand i{width:10px;height:10px;border-radius:50%;background:var(--tone,var(--ok));box-shadow:0 0 0 4px color-mix(in srgb,var(--tone,var(--ok)) 22%,transparent)}
+  .seg{display:flex;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  .seg button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+
+  .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+  .card h2{margin:0 0 14px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .card h2 small{font-weight:400;color:var(--ink3);font-size:13px;text-align:right}
+
+  /* сетка страницы */
+  .top{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+  .cols{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  .col{display:grid;gap:14px;min-width:0}
+  @media (min-width:900px){
+    .top{grid-template-columns:minmax(0,1fr) 300px}
+    .cols{grid-template-columns:384px minmax(0,1fr)}
+  }
+
+  /* текущая обстановка */
+  .hero{display:flex;align-items:center;gap:22px;padding:24px;--tone:var(--ok)}
+  .hero.bad{--tone:var(--bad)} .hero.slow{--tone:var(--slow)} .hero.wait{--tone:var(--ink3)}
+  .ring{position:relative;flex:none;width:128px;height:128px}
+  .ring svg{display:block;width:100%;height:100%}
+  .ring path{fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s cubic-bezier(.3,.8,.3,1) forwards}
+  .ring .up{stroke:var(--ok)} .ring .slow{stroke:var(--slow)} .ring .down{stroke:var(--bad)} .ring .unknown{stroke:var(--none)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .ring .mid b{font:600 30px/1 var(--display);letter-spacing:-.02em}
+  .ring .mid span{font-size:12px;color:var(--ink2);margin-top:5px}
+  .hero .txt{min-width:0}
+  .hero h1{margin:0;font:600 clamp(21px,2.9vw,31px)/1.18 var(--display);letter-spacing:-.015em;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--tone)}
+  .hero .sub{margin:10px 0 0;color:var(--ink2);font-size:15px}
+  .hero .sub b{color:var(--ink);font-weight:600}
+  .hero .meta{margin:12px 0 0;color:var(--ink3);font-size:13px}
+  .hero .meta.stale{color:var(--slow-ink);background:var(--slow-soft);display:inline-block;padding:5px 10px;border-radius:10px}
+  .hero.bad .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 45%,transparent);animation:pulse 2s ease-out infinite}
+  @keyframes pulse{to{box-shadow:0 0 0 16px transparent}}
+
+  /* три числа за период */
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .kpi{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px 14px 13px;min-width:0}
+  .kpi .l{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);line-height:1.25}
+  .kpi .l i{flex:none;width:8px;height:8px;border-radius:3px;background:var(--c)}
+  .kpi .v{margin-top:8px;font:500 21px/1.15 var(--display);letter-spacing:-.02em;white-space:nowrap}
+  .kpi .v small{font:400 13px var(--body);color:var(--ink3);letter-spacing:0}
+  @media (min-width:900px){
+    .kpis{grid-template-columns:1fr;gap:14px}
+    .kpi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-radius:22px}
+    .kpi .v{margin:0;font-size:22px}
+  }
+  @media (max-width:420px){ .kpi .v{font-size:17px} .kpi .l{font-size:12px} }
+
+  /* календарь */
+  .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cal .wd{font-size:11px;color:var(--ink3);text-align:center;text-transform:uppercase;letter-spacing:.06em;padding-bottom:2px}
+  .cal button,.cal span.gap{aspect-ratio:1;border-radius:12px}
+  .cal button{position:relative;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:transform .12s}
+  .cal button:hover{transform:scale(1.06)}
+  .cal button small{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+  .cal button:has(small){padding-top:9px}
+  .d-ok{background:var(--ok-soft);color:var(--ok-ink)}
+  .d-b1{background:var(--bad-soft);color:var(--bad-ink)}
+  .d-b2{background:var(--bad-mid);color:var(--bad-deep)}
+  .d-b3{background:var(--bad);color:#fff}
+  .d-none{color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
+  .cal button.today::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+  .cal button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:12px;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:4px}
+  .day{margin-top:14px;background:var(--well);border-radius:16px;padding:13px 15px}
+  .day .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+  .day .h span{font-weight:500;color:var(--ink2);font-size:14px;white-space:nowrap}
+  .day .h span.bad{color:var(--bad-ink)} .day .h span.ok{color:var(--ok-ink)}
+  .day ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--ink2)}
+  .day li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .day li b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .day p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+
+  /* сайты */
+  .site{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+  .site:first-of-type{border-top:0;padding-top:2px}
+  .site:last-of-type{padding-bottom:2px}
+  .s-head{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0}
+  .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--none)}
+  .dot.up{background:var(--ok)} .dot.slow{background:var(--slow)}
+  .dot.down{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent)}
+  .s-name{font-weight:600;font-size:16px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .s-name:hover{text-decoration:underline}
+  .s-state{flex-basis:100%;padding-left:20px;font-size:13px;color:var(--ink2);white-space:nowrap}
+  .s-state.down{color:var(--bad-ink);font-weight:600} .s-state.slow{color:var(--slow-ink)}
+  .s-nums{text-align:right;line-height:1.25;white-space:nowrap}
+  .s-nums b{display:block;font-weight:600;font-size:15px}
+  .s-nums span{font-size:12px;color:var(--ink3)}
+  .s-head{grid-column:1;grid-row:1} .s-nums{grid-column:2;grid-row:1}
+  .bars{grid-column:1/-1;grid-row:2;display:flex;gap:var(--g,3px);height:34px}
+  .bars i{flex:1;min-width:0;border-radius:99px;background:var(--none)}
+  .bars i.has{background:linear-gradient(to bottom,var(--bad) 0 var(--p),var(--ok) var(--p) 100%)}
+  .bars i{transition:transform .15s}
+  .bars i.sel{transform:scaleY(1.24)}
+  @media (min-width:900px){
+    .site{grid-template-columns:200px minmax(0,1fr) 176px}
+    .bars{grid-column:2;grid-row:1}
+    .s-nums{grid-column:3}
+  }
+
+  /* сбои */
+  .inc{list-style:none;margin:0;padding:0}
+  .inc li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+  .inc li:first-child{border-top:0;padding-top:0}
+  .inc .dot{align-self:center;width:8px;height:8px;background:var(--ink3);box-shadow:none}
+  .inc li.open .dot{background:var(--bad)}
+  .inc .who{font-weight:600}
+  .inc .who span{font-weight:400;color:var(--ink2);margin-left:6px}
+  .inc .dur{font-weight:600;white-space:nowrap}
+  .inc li.open .dur{color:var(--bad-ink)}
+  .inc .why{grid-column:2/-1;font-size:13px;color:var(--ink3);overflow-wrap:anywhere}
+  .more{margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--well);font-size:14px;font-weight:500;color:var(--ink2)}
+  .empty{margin:0;color:var(--ink2)}
+
+  footer{margin-top:22px;color:var(--ink3);font-size:13px;line-height:1.55;max-width:860px}
+  footer b{color:var(--ink2);font-weight:600}
+  #err{display:none;background:var(--bad-soft);color:var(--bad-ink);padding:12px 16px;border-radius:14px;margin-bottom:14px}
+
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 32px}
+    .card{padding:16px;border-radius:20px}
+    .hero{gap:16px;padding:18px 16px}
+    .ring{width:96px;height:96px} .ring .mid b{font-size:23px} .ring .mid span{font-size:11px}
+    .seg{width:100%} .seg button{flex:1;padding:8px 6px}
+    .inc .who span{display:block;margin:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ring path{animation:none;stroke-dashoffset:0}
+    .hero.bad .ring::after{animation:none}
+    .cal button,.bars i{transition:none}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Доступность сайтов</h1>
-    <div class="meta">Проверено: <b id="gen">—</b> · следующая проверка <b id="next">—</b></div>
-  </header>
+  <div class="bar">
+    <div class="brand" id="brand"><i></i>Доступность сайтов</div>
+    <div class="seg" id="seg" role="group" aria-label="Период">
+      <button data-p="7">7 дней</button><button data-p="30">30 дней</button><button data-p="90">90 дней</button>
+    </div>
+  </div>
   <div id="err"></div>
-  <div class="summary" id="summary"><span class="dot" style="background:var(--none)"></span><span>Загрузка…</span></div>
-  <div class="grid" id="grid"></div>
+  <div class="top">
+    <section class="card hero wait" id="hero"><div class="txt"><h1>Загружаю данные…</h1></div></section>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <section class="card" id="calCard"></section>
+    </div>
+    <div class="col">
+      <section class="card" id="sitesCard"></section>
+      <section class="card" id="incCard"></section>
+    </div>
+  </div>
   <footer>
-    Проверка каждые 30 минут из дата-центра GitHub (США, Ubuntu): запрос главной страницы как из браузера Chrome с cookie
-    <code>beget=begetok</code>. <b>Работает</b> — ответ 200 и полный HTML (от 5 КБ). <b>Медленно</b> — ответ дольше 5 с.
-    <b>Недоступен</b> — любой другой код, таймаут 30 с, заглушка в 274 байта или страница ошибки DDoS-Guard;
-    перед тем как записать «недоступен», проверка повторяется через 15 с. Полоска — последние сутки (48 проверок),
-    наведите курсор на ячейку. Время — местное, UTC+5 (Москва +2 ч). История хранится 90 дней.
+    Сайты проверяются каждые 30 минут из дата-центра GitHub (США) — это взгляд снаружи, а не из России.
+    <b>Работает</b> — главная страница открылась полностью. <b>Медленно</b> — открылась, но дольше 5 секунд.
+    <b>Не работает</b> — ошибка, нет ответа за 30 секунд или вместо сайта пришла заглушка; перед таким вердиктом запрос повторяется.
+    Упавший сайт перепроверяется каждую минуту, пока не поднимется. Простой считается от первой неудачной проверки до первой удачной,
+    общий простой — время, когда не работал хотя бы один сайт. Время местное, UTC+5 (Москва +2 ч). История хранится 90 дней.
   </footer>
 </div>
 <script>
-const MSK = {timeZone:'Asia/Yekaterinburg'}; // UTC+5, Москва +2 ч — часовой пояс пользователя
-const fmtDT = s => new Date(s).toLocaleString('ru-RU',{...MSK, day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-const fmtT  = s => new Date(s).toLocaleString('ru-RU',{...MSK, hour:'2-digit',minute:'2-digit'});
-const LABEL = {up:['●','Работает'], slow:['▲','Медленно'], down:['✕','Недоступен'], unknown:['○','Нет данных']};
-const pct = v => v==null ? '—' : (v % 1 ? v.toFixed(1) : v.toFixed(0)) + '<small>%</small>';
-const ms  = v => v==null ? '—' : (v>=1000 ? (v/1000).toFixed(1)+'<small> с</small>' : v+'<small> мс</small>');
+const TZ = 'Asia/Yekaterinburg';            // UTC+5, Москва +2 ч — часовой пояс пользователя
+const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const STATE = {up:'Работает', slow:'Медленно', down:'Не работает', unknown:'Ещё не проверялся'};
+const INC_SHOWN = 6;
+let D = null, period = 30, selDay = null, incAll = false;
+try{ const p = +localStorage.getItem('uptime-period'); if([7,30,90].includes(p)) period = p; }catch(e){}
+
+const $ = id => document.getElementById(id);
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function dur(a,b){const m=Math.round((new Date(b)-new Date(a))/60000)+30; return m<60?`${m} мин`:(m<1440?`${Math.floor(m/60)} ч ${m%60} мин`:`${Math.floor(m/1440)} д ${Math.floor(m%1440/60)} ч`)}
-
-function render(d){
-  document.getElementById('gen').textContent = fmtDT(d.generated);
-  const nextAt = new Date(new Date(d.generated).getTime() + d.interval_min*60000);
-  const left = Math.round((nextAt - Date.now())/60000);
-  document.getElementById('next').textContent = left>0 ? `через ~${left} мин (${fmtT(nextAt)})` : 'вот-вот';
-
-  const down = d.sites.filter(s=>s.state==='down').length, slow = d.sites.filter(s=>s.state==='slow').length;
-  const sum = document.getElementById('summary');
-  if(down){sum.innerHTML=`<span class="dot" style="background:var(--crit)"></span><span>✕ Недоступно: <b>${d.sites.filter(s=>s.state==='down').map(s=>s.name).join(', ')}</b></span>`}
-  else if(slow){sum.innerHTML=`<span class="dot" style="background:var(--warn)"></span><span>▲ Все сайты отвечают, медленно: <b>${d.sites.filter(s=>s.state==='slow').map(s=>s.name).join(', ')}</b></span>`}
-  else {sum.innerHTML=`<span class="dot" style="background:var(--good)"></span><span>● Все ${d.sites.length} сайта работают</span>`}
-
-  const grid = document.getElementById('grid'); grid.innerHTML='';
-  for(const s of d.sites){
-    const [ico,lab] = LABEL[s.state]||LABEL.unknown;
-    const strip = s.strip.slice(); while(strip.length<48) strip.unshift(null);
-    const cells = strip.map(c=>{
-      if(!c) return '<i title="нет данных"></i>';
-      const [t,st,msv,code,err]=c; const [i2,l2]=LABEL[st]||LABEL.unknown;
-      return `<i class="${st}" title="${esc(fmtDT(t))} — ${l2}, код ${code}, ${msv} мс${err?' — '+esc(err):''}"></i>`;
-    }).join('');
-    const first = strip.find(Boolean), last = strip[strip.length-1];
-    const inc = s.incidents.length
-      ? `<details><summary>Сбои за 90 дней: ${s.incidents.length}${s.incidents.length>=10?'+':''}</summary><ul class="inc">` +
-        s.incidents.map(i=>`<li class="${i.resolved?'':'open'}"><b>${esc(fmtDT(i.start))}</b> · ${i.resolved?dur(i.start,i.end):'продолжается'} · ${i.checks} пров. · ${esc(i.err||'')}</li>`).join('') + '</ul></details>'
-      : `<div class="inc" style="margin-top:10px">Сбоев за 90 дней не было</div>`;
-    const lastErr = s.last && s.state==='down' && s.last.err ? `<div class="inc" style="margin-top:6px">Последняя ошибка: ${esc(s.last.err)}</div>` : '';
-    grid.insertAdjacentHTML('beforeend', `
-      <section class="card">
-        <div class="top"><div class="site"><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></div>
-          <span class="badge ${s.state}"><span class="ico">${ico}</span>${lab}</span></div>
-        <div class="kv">
-          <div><div class="l">Ответ</div><div class="v">${s.last ? ms(s.last.ms) : '—'}</div></div>
-          <div><div class="l">24 часа</div><div class="v">${pct(s.uptime_24h)}</div></div>
-          <div><div class="l">7 дней</div><div class="v">${pct(s.uptime_7d)}</div></div>
-          <div><div class="l">30 дней</div><div class="v">${pct(s.uptime_30d)}</div></div>
-        </div>
-        <div class="strip">${cells}</div>
-        <div class="axis"><span>${first?fmtDT(first[0]):''}</span><span>${last?fmtDT(last[0]):''}</span></div>
-        ${lastErr}${inc}
-      </section>`);
-  }
+const fmtT = t => new Date(t).toLocaleTimeString('ru-RU',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+function fmtDM(t){ const p = new Intl.DateTimeFormat('ru-RU',{timeZone:TZ,day:'numeric',month:'numeric'}).formatToParts(new Date(t));
+  return +p.find(x=>x.type==='day').value + ' ' + MON[p.find(x=>x.type==='month').value-1]; }
+const fmtDT = t => fmtDM(t) + ', ' + fmtT(t);
+const plural = (n,f) => f[(n%10===1 && n%100!==11) ? 0 : (n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20)) ? 1 : 2];
+function fmtMin(m){
+  m = Math.max(0, Math.round(m));
+  if(m < 60) return m + ' мин';
+  if(m < 1440) return Math.floor(m/60) + ' ч' + (m%60 ? ' ' + m%60 + ' мин' : '');
+  return Math.floor(m/1440) + ' д' + (Math.floor(m%1440/60) ? ' ' + Math.floor(m%1440/60) + ' ч' : '');
 }
+const sec = v => v==null ? '' : (v/1000).toFixed(1).replace('.',',') + ' с';
+const sum = (a,from) => a.slice(from).reduce((x,y)=>x+y,0);
+function pct(down, obs){
+  if(!obs) return '—';
+  const v = Math.floor((1 - down/obs) * 10000) / 100;      // вниз: 99,996 % не должно стать «100 %»
+  return v.toFixed(2).replace(/\.?0+$/,'').replace('.',',') + ' %';
+}
+const dayDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const dayLong = s => new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'numeric',month:'long',weekday:'long'}).format(dayDate(s));
+const dayClass = (down,obs) => !obs ? 'd-none' : !down ? 'd-ok' : down < 60 ? 'd-b1' : down < 360 ? 'd-b2' : 'd-b3';
+
+function ring(sites){
+  const n = sites.length, step = 360/n, gap = n > 1 ? 18 : 0.01, R = 50;
+  const pt = a => { const r = (a-90)*Math.PI/180; return (60+R*Math.cos(r)).toFixed(2)+' '+(60+R*Math.sin(r)).toFixed(2); };
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="Состояние сайтов">' + sites.map((s,i)=>{
+    const a = i*step + gap/2, b = (i+1)*step - gap/2;
+    return `<path class="${s.state}" pathLength="1" style="animation-delay:${i*70}ms" d="M ${pt(a)} A ${R} ${R} 0 ${b-a>180?1:0} 1 ${pt(b)}"><title>${esc(s.name)} — ${STATE[s.state]||''}</title></path>`;
+  }).join('') + '</svg>';
+}
+
+function renderHero(){
+  const now = Date.now(), S = D.sites;
+  const down = S.filter(s=>s.state==='down'), slow = S.filter(s=>s.state==='slow'), wait = S.filter(s=>s.state==='unknown');
+  const okN = S.length - down.length - wait.length;
+  let cls = 'ok', h, sub;
+  if(down.length){
+    cls = 'bad';
+    h = down.length === 1 ? `Не работает <em>${esc(down[0].name)}</em>`
+                          : `Не работают <em>${down.length} ${plural(down.length,['сайт','сайта','сайтов'])}</em>`;
+    const since = Math.min(...down.map(s=>new Date(s.down_since||s.last.t)));
+    sub = (down.length > 1 ? down.map(s=>esc(s.name)).join(', ') + '. ' : '') +
+          `Простой <b>${fmtMin((now - since)/60000)}</b>, с ${fmtDT(since)}. Перепроверяется каждую минуту.`;
+  } else {
+    if(slow.length){ cls = 'slow'; h = `Все работают, но <em>${slow.map(s=>esc(s.name)).join(', ')}</em> — медленно`; }
+    else if(wait.length === S.length){ cls = 'wait'; h = 'Первая проверка ещё не прошла'; }
+    else h = wait.length ? `Работают <em>${okN} из ${S.length}</em>` : `Все ${S.length} ${plural(S.length,['сайт работает','сайта работают','сайтов работают'])}`;
+    const ends = S.flatMap(s=>s.incidents.map(i=>+new Date(i.end)));
+    sub = ends.length ? `Без сбоев уже <b>${fmtMin((now - Math.max(...ends))/60000)}</b>` : 'Сбоев за всю историю наблюдений не было';
+    if(wait.length && wait.length < S.length) sub += `. ${wait.map(s=>esc(s.name)).join(', ')} — первая проверка ещё не прошла`;
+  }
+  const age = (now - new Date(D.generated))/60000;
+  const nextAt = Math.ceil((now+1)/1800000)*1800000;
+  const meta = age > 50
+    ? `<p class="meta stale">Данные не обновлялись с ${fmtDT(D.generated)} — похоже, проверка остановилась</p>`
+    : `<p class="meta">Проверено в ${fmtT(D.generated)} · следующая проверка всех сайтов в ${fmtT(nextAt)}</p>`;
+  const hero = $('hero');
+  const redraw = hero.dataset.sig !== S.map(s=>s.state).join();
+  hero.className = 'card hero ' + cls;
+  if(redraw){ hero.dataset.sig = S.map(s=>s.state).join();
+    hero.innerHTML = `<div class="ring">${ring(S)}<div class="mid"><b>${okN}/${S.length}</b><span>работают</span></div></div><div class="txt"></div>`; }
+  hero.querySelector('.txt').innerHTML = `<h1>${h}</h1><p class="sub">${sub}</p>${meta}`;
+  const tone = getComputedStyle(hero).getPropertyValue('--tone').trim();
+  $('brand').style.setProperty('--tone', tone);
+  document.title = down.length ? 'Не работает: ' + down.map(s=>s.name).join(', ') : 'Доступность сайтов';
+  $('fav').href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='${down.length?'#FF5A5F':slow.length?'#F4B43A':'#10C28A'}'/></svg>`);
+}
+
+function render(){
+  if(!D) return;
+  const N = D.days.length, from = Math.max(0, N - period);
+  if(selDay == null || selDay < from) selDay = N - 1;
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.p === period));
+  renderHero();
+
+  // три числа за период
+  let okDays = 0, badDays = 0;
+  for(let i = from; i < N; i++){ if(!D.all.obs[i]) continue; D.all.down[i] ? badDays++ : okDays++; }
+  const total = sum(D.all.down, from), seen = okDays + badDays;
+  $('kpis').innerHTML =
+    `<div class="kpi"><div class="l" style="--c:var(--ok)"><i></i>Дней без сбоев</div><div class="v">${okDays} <small>из ${seen}</small></div></div>
+     <div class="kpi"><div class="l" style="--c:var(--bad)"><i></i>Дней со сбоями</div><div class="v">${badDays}</div></div>
+     <div class="kpi"><div class="l" style="--c:var(--ink)"><i></i>Общий простой</div><div class="v">${fmtMin(total)}</div></div>`;
+
+  // календарь: недели строками, понедельник первый
+  const lead = (dayDate(D.days[from]).getUTCDay() + 6) % 7;
+  let cal = ['пн','вт','ср','чт','пт','сб','вс'].map(w=>`<div class="wd">${w}</div>`).join('') + '<span class="gap"></span>'.repeat(lead);
+  for(let i = from; i < N; i++){
+    const dt = dayDate(D.days[i]), dn = dt.getUTCDate(), down = D.all.down[i], obs = D.all.obs[i];
+    const tip = dayLong(D.days[i]) + ' — ' + (!obs ? 'проверок не было' : down ? 'простой ' + fmtMin(down) : 'без сбоев');
+    cal += `<button class="${dayClass(down,obs)}${i===N-1?' today':''}" data-day="${i}" aria-pressed="${i===selDay}" title="${tip}" aria-label="${tip}">`
+         + (dn === 1 || i === from ? `<small>${MON[dt.getUTCMonth()]}</small>` : '') + dn + '</button>';
+  }
+  const sd = selDay, sDown = D.all.down[sd], sObs = D.all.obs[sd];
+  const rowsDay = D.sites.filter(s=>s.down[sd]).map(s=>`<li>${esc(s.name)}<b>${fmtMin(s.down[sd])}</b></li>`).join('');
+  const dayBody = !sObs ? '<p>В этот день проверок не было.</p>'
+    : !sDown ? `<p>Все сайты работали${sd === N-1 ? ' — день ещё идёт' : ' весь день'}.</p>`
+    : `<ul>${rowsDay}</ul>`;
+  $('calCard').innerHTML = `<h2>Календарь <small>нажмите на день</small></h2><div class="cal">${cal}</div>
+    <div class="legend"><span><i class="d-ok"></i>без сбоев</span><span><i class="d-b1"></i>до 1 ч</span><span><i class="d-b2"></i>1–6 ч</span><span><i class="d-b3"></i>от 6 ч</span><span><i class="d-none"></i>нет данных</span></div>
+    <div class="day"><div class="h">${dayLong(D.days[sd])}<span class="${!sObs?'':sDown?'bad':'ok'}">${!sObs ? '' : sDown ? 'простой ' + fmtMin(sDown) : 'без сбоев'}</span></div>${dayBody}</div>`;
+
+  // сайты: столбик на день, красная часть — доля простоя
+  $('sitesCard').innerHTML = `<h2>Сайты <small>столбик — один день, красное — простой</small></h2>` + D.sites.map(s=>{
+    const dn = sum(s.down, from), ob = sum(s.obs, from);
+    let bars = '';
+    for(let i = from; i < N; i++){
+      const o = s.obs[i], d = s.down[i];
+      const p = !o ? 0 : d ? Math.max(18, Math.min(100, Math.round(100*d/o))) : 0;
+      bars += `<i data-day="${i}" class="${o?'has':''}${i===selDay?' sel':''}" style="--p:${p}%" title="${dayLong(D.days[i])} — ${!o?'проверок не было':d?'простой '+fmtMin(d):'без сбоев'}"></i>`;
+    }
+    const st = s.state === 'down' ? `Не работает ${fmtMin((Date.now() - new Date(s.down_since||s.last.t))/60000)}`
+             : (STATE[s.state]||'') + (s.last && s.state !== 'unknown' ? ' · ' + sec(s.last.ms) : '');
+    return `<div class="site">
+      <div class="s-head"><span class="dot ${s.state}"></span><a class="s-name" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><span class="s-state ${s.state}">${st}</span></div>
+      <div class="bars" style="--g:${period>60?1:period>20?3:6}px">${bars}</div>
+      <div class="s-nums"><b>${ob ? (dn ? fmtMin(dn) : 'без сбоев') : '—'}</b><span>${ob ? (dn ? 'простой · ' : '') + 'работал ' + pct(dn,ob) : 'данных пока нет'}</span></div>
+    </div>`;
+  }).join('');
+
+  // сбои за период, свежие сверху
+  const t0 = +dayDate(D.days[from]) - 5*3600000;
+  const inc = D.sites.flatMap(s=>s.incidents.map(i=>({...i, name:s.name}))).filter(i=>new Date(i.end) >= t0)
+               .sort((a,b)=>a.start < b.start ? 1 : -1);
+  const shown = incAll ? inc : inc.slice(0, INC_SHOWN);
+  $('incCard').innerHTML = `<h2>Сбои <small>${inc.length ? inc.length + ' за ' + period + ' ' + plural(period,['день','дня','дней']) : ''}</small></h2>` + (inc.length
+    ? '<ul class="inc">' + shown.map(i=>{
+        const same = fmtDM(i.start) === fmtDM(i.end);
+        const when = i.resolved ? fmtDT(i.start) + ' – ' + (same ? fmtT(i.end) : fmtDT(i.end)) : 'с ' + fmtDT(i.start) + ', продолжается';
+        const m = i.resolved ? i.min : (Date.now() - new Date(i.start))/60000;
+        return `<li class="${i.resolved?'':'open'}"><span class="dot"></span><div class="who">${esc(i.name)}<span>${when}</span></div><div class="dur">${fmtMin(m)}</div>${i.err?`<div class="why">${esc(i.err)}</div>`:''}</li>`;
+      }).join('') + '</ul>' + (inc.length > INC_SHOWN ? `<button class="more" id="more">${incAll ? 'Свернуть' : 'Показать все ' + inc.length}</button>` : '')
+    : '<p class="empty">За этот период сбоев не было.</p>');
+}
+
+document.addEventListener('click', e=>{
+  const p = e.target.closest('#seg button'), d = e.target.closest('[data-day]');
+  if(p){ period = +p.dataset.p; incAll = false; try{ localStorage.setItem('uptime-period', period); }catch(_){} render(); }
+  else if(d){ selDay = +d.dataset.day; render(); }
+  else if(e.target.id === 'more'){ incAll = !incAll; render(); }
+});
+
 async function load(){
   try{
-    const r = await fetch('data/status.json?_='+Date.now(), {cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    render(await r.json()); document.getElementById('err').style.display='none';
-  }catch(e){const el=document.getElementById('err'); el.style.display='block'; el.textContent='Не удалось загрузить данные: '+e.message;}
+    const r = await fetch('data/status.json?_=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    D = await r.json(); render(); $('err').style.display = 'none';
+  }catch(e){ const el = $('err'); el.style.display = 'block'; el.textContent = 'Не удалось загрузить данные: ' + e.message; }
 }
-load(); setInterval(load, 5*60*1000);
+load();
+setInterval(load, 2*60*1000);                 // свежие данные
+setInterval(()=>{ if(D) renderHero(); }, 30*1000);   // «простой N мин» и время следующей проверки идут по часам
 </script>
 </body>
 </html>
