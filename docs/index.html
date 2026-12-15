@@ -4,58 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#EEF1F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E131D" media="(prefers-color-scheme: dark)">
 <title>Доступность сайтов</title>
-<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%2310C28A'/%3E%3C/svg%3E">
+<link rel="icon" id="fav" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* Вариант оформления: ?v=a1 | a2 | b | c. Пока идёт выбор — все четыре в одном файле. */
+const V = (new URLSearchParams(location.search).get('v') || 'a1').toLowerCase();
+document.documentElement.dataset.v = ['a1','a2','b','c'].includes(V) ? V : 'a1';
+const FONTS = {a1:'Onest:wght@400;500;600;700&family=Unbounded:wght@500;600', a2:'Onest:wght@400;500;600;700&family=Unbounded:wght@500;600',
+               b:'Exo+2:wght@400;500;600;700', c:'Shantell+Sans:wght@400;500;600;700'};
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + FONTS[document.documentElement.dataset.v] + '&display=swap">');
+</script>
 <style>
+  /* ── А1: мягкие карточки, синий + оранжево-красный (сочетание из статьи о цвете) ── */
   :root{
-    --bg:#EEF1F6; --card:#FFFFFF; --well:#F4F6FA; --ink:#172033; --ink2:#5D6880; --ink3:#97A1B5; --line:#E6EAF1;
-    --ok:#10C28A; --ok-soft:#DCF6EC; --ok-ink:#0A7354;
-    --bad:#FF5A5F; --bad-soft:#FFE3E3; --bad-mid:#FFA3A5; --bad-ink:#B0242A; --bad-deep:#6E1216;
-    --slow:#F4B43A; --slow-soft:#FFF1D2; --slow-ink:#8A5A00;
-    --none:#E2E6EE;
-    --shadow:0 1px 2px rgba(23,32,51,.04), 0 14px 34px -14px rgba(23,32,51,.14);
+    --bg:#F3F4F7; --card:#FFFFFF; --well:#F1F3F7; --ink:#1B2433; --ink2:#5C6678; --ink3:#98A1B2; --line:#E5E8EE;
+    --ok:#3B7DD8; --ok-soft:#E1EBFA; --ok-ink:#1D4F9C;
+    --bad:#E4572E; --bad-soft:#FBE4DC; --bad-mid:#F2A48B; --bad-ink:#A8361A; --bad-deep:#5E1A08; --on-bad:#fff;
+    --slow:#EDAE49; --slow-soft:#FCF0D8; --slow-ink:#8A5A0B;
+    --none:#E3E6EC; --on-ink:#fff;
+    --shadow:0 1px 2px rgba(27,36,51,.04), 0 14px 34px -14px rgba(27,36,51,.14);
+    --r:22px; --r-cell:12px;
     --display:"Unbounded","Onest",system-ui,sans-serif;
     --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0E131D; --card:#171D2B; --well:#1E2535; --ink:#EEF2FA; --ink2:#A5AFC5; --ink3:#6D7890; --line:#262F43;
-      --ok:#19CF96; --ok-soft:#12382E; --ok-ink:#6FE3BF;
-      --bad:#FF666B; --bad-soft:#40202A; --bad-mid:#8A3038; --bad-ink:#FF9EA1; --bad-deep:#FFE1E2;
-      --slow:#F4B43A; --slow-soft:#3B3017; --slow-ink:#F7CF7C;
-      --none:#262F43;
-      --shadow:0 1px 2px rgba(0,0,0,.3);
-    }
+  /* ── А2: те же карточки, бирюза + малиновый на тёплом фоне ── */
+  [data-v="a2"]{
+    --bg:#F5F4F1; --well:#F3F1ED; --ink:#22252B; --ink2:#646870; --ink3:#9FA2A8; --line:#E8E6E1;
+    --ok:#1E9E94; --ok-soft:#DCF1EE; --ok-ink:#136B64;
+    --bad:#D1495B; --bad-soft:#F9E1E5; --bad-mid:#EBA0AB; --bad-ink:#9B2437; --bad-deep:#56101C;
+    --slow:#E6A93C; --slow-soft:#FBEFD6; --slow-ink:#84570A;
+    --none:#E6E4DF;
+    --shadow:0 1px 2px rgba(34,37,43,.04), 0 14px 34px -14px rgba(34,37,43,.13);
   }
+  /* ── B: «ситуационный центр» — тёмный, стекло и свечение ── */
+  [data-v="b"]{
+    --bg:#060A1A; --card:rgba(20,32,74,.5); --well:rgba(120,160,255,.08); --ink:#EAF2FF; --ink2:#9DB1D9; --ink3:#6478A6; --line:rgba(120,170,255,.16);
+    --ok:#37D6C0; --ok-soft:rgba(55,214,192,.16); --ok-ink:#8AF1E2;
+    --bad:#FF6B4A; --bad-soft:rgba(255,107,74,.2); --bad-mid:rgba(255,107,74,.5); --bad-ink:#FFA590; --bad-deep:#FFF0EC; --on-bad:#1A0600;
+    --slow:#F3C053; --slow-soft:rgba(243,192,83,.16); --slow-ink:#F7D588;
+    --none:rgba(140,165,220,.13); --on-ink:#060A1A; --gold:#F3C053;
+    --shadow:inset 0 1px 0 rgba(160,200,255,.14), 0 20px 50px -20px rgba(0,0,0,.7);
+    --r:14px; --r-cell:8px;
+    --display:"Exo 2",system-ui,sans-serif; --body:"Exo 2",system-ui,sans-serif;
+  }
+  /* ── C: «скетч» — рисунок от руки, штриховка ── */
+  [data-v="c"]{
+    --bg:#FFFFFF; --card:#FFFFFF; --well:#F6F6F4; --ink:#1E1E1E; --ink2:#4F4F4F; --ink3:#8A8A8A; --line:#D9D9D9;
+    --ok:#5B9BE0; --ok-soft:#DCEBFA; --ok-ink:#1E1E1E;
+    --bad:#EC7FA0; --bad-soft:#FBE3EA; --bad-mid:#F4B4C7; --bad-ink:#B02C56; --bad-deep:#1E1E1E; --on-bad:#1E1E1E;
+    --slow:#B49AE6; --slow-soft:#ECE5FA; --slow-ink:#5B3FA5;
+    --none:#EFEFEF; --on-ink:#fff;
+    --shadow:none; --r:16px; --r-cell:9px;
+    --display:"Shantell Sans","Comic Sans MS",cursive; --body:"Shantell Sans","Comic Sans MS",cursive;
+    --hatch-ok:repeating-linear-gradient(-45deg,#8DBDF0 0 1.5px,transparent 1.5px 6px);
+    --hatch-bad:repeating-linear-gradient(-45deg,#EC7FA0 0 1.5px,transparent 1.5px 6px);
+    --hatch-bad2:repeating-linear-gradient(-45deg,#EC7FA0 0 2px,transparent 2px 4px);
+  }
+
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);font-variant-numeric:tabular-nums}
   button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 40px}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 36px}
 
-  /* шапка */
   .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
   .brand i{width:10px;height:10px;border-radius:50%;background:var(--tone,var(--ok));box-shadow:0 0 0 4px color-mix(in srgb,var(--tone,var(--ok)) 22%,transparent)}
+  #clock{display:none}
   .seg{display:flex;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
   .seg button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 
-  .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+  .card,.kpi{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+  .card{padding:20px}
   .card h2{margin:0 0 14px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .card h2 small{font-weight:400;color:var(--ink3);font-size:13px;text-align:right}
+  .card h2 small{font-weight:400;color:var(--ink3);font-size:13px}
 
-  /* сетка страницы */
-  .top{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
-  .cols{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-  .col{display:grid;gap:14px;min-width:0}
+  .top,.cols{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
   @media (min-width:900px){
     .top{grid-template-columns:minmax(0,1fr) 300px}
     .cols{grid-template-columns:384px minmax(0,1fr)}
@@ -65,33 +94,32 @@
   .hero{display:flex;align-items:center;gap:22px;padding:24px;--tone:var(--ok)}
   .hero.bad{--tone:var(--bad)} .hero.slow{--tone:var(--slow)} .hero.wait{--tone:var(--ink3)}
   .ring{position:relative;flex:none;width:128px;height:128px}
-  .ring svg{display:block;width:100%;height:100%}
+  .ring svg{display:block;width:100%;height:100%;overflow:visible}
   .ring path{fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s cubic-bezier(.3,.8,.3,1) forwards}
   .ring .up{stroke:var(--ok)} .ring .slow{stroke:var(--slow)} .ring .down{stroke:var(--bad)} .ring .unknown{stroke:var(--none)}
+  .ring .orbit{display:none}
   @keyframes draw{to{stroke-dashoffset:0}}
-  .ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-  .ring .mid b{font:600 30px/1 var(--display);letter-spacing:-.02em}
-  .ring .mid span{font-size:12px;color:var(--ink2);margin-top:5px}
+  .ring .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 30px/1 var(--display);letter-spacing:-.02em}
   .hero .txt{min-width:0}
   .hero h1{margin:0;font:600 clamp(21px,2.9vw,31px)/1.18 var(--display);letter-spacing:-.015em;text-wrap:balance}
   .hero h1 em{font-style:normal;color:var(--tone)}
   .hero .sub{margin:10px 0 0;color:var(--ink2);font-size:15px}
   .hero .sub b{color:var(--ink);font-weight:600}
-  .hero .meta{margin:12px 0 0;color:var(--ink3);font-size:13px}
+  .hero .meta{margin:10px 0 0;color:var(--ink3);font-size:13px}
   .hero .meta.stale{color:var(--slow-ink);background:var(--slow-soft);display:inline-block;padding:5px 10px;border-radius:10px}
   .hero.bad .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 45%,transparent);animation:pulse 2s ease-out infinite}
   @keyframes pulse{to{box-shadow:0 0 0 16px transparent}}
 
   /* три числа за период */
   .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .kpi{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px 14px 13px;min-width:0}
+  .kpi{padding:14px 14px 13px;min-width:0;border-radius:calc(var(--r) - 4px)}
   .kpi .l{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);line-height:1.25}
   .kpi .l i{flex:none;width:8px;height:8px;border-radius:3px;background:var(--c)}
   .kpi .v{margin-top:8px;font:500 21px/1.15 var(--display);letter-spacing:-.02em;white-space:nowrap}
   .kpi .v small{font:400 13px var(--body);color:var(--ink3);letter-spacing:0}
   @media (min-width:900px){
     .kpis{grid-template-columns:1fr;gap:14px}
-    .kpi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-radius:22px}
+    .kpi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-radius:var(--r)}
     .kpi .v{margin:0;font-size:22px}
   }
   @media (max-width:420px){ .kpi .v{font-size:17px} .kpi .l{font-size:12px} }
@@ -99,7 +127,7 @@
   /* календарь */
   .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
   .cal .wd{font-size:11px;color:var(--ink3);text-align:center;text-transform:uppercase;letter-spacing:.06em;padding-bottom:2px}
-  .cal button,.cal span.gap{aspect-ratio:1;border-radius:12px}
+  .cal button,.cal span.gap{aspect-ratio:1;border-radius:var(--r-cell)}
   .cal button{position:relative;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:transform .12s}
   .cal button:hover{transform:scale(1.06)}
   .cal button small{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
@@ -107,10 +135,10 @@
   .d-ok{background:var(--ok-soft);color:var(--ok-ink)}
   .d-b1{background:var(--bad-soft);color:var(--bad-ink)}
   .d-b2{background:var(--bad-mid);color:var(--bad-deep)}
-  .d-b3{background:var(--bad);color:#fff}
+  .d-b3{background:var(--bad);color:var(--on-bad)}
   .d-none{color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
   .cal button.today::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
-  .cal button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+  .cal button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
   .legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:12px;color:var(--ink2)}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:12px;height:12px;border-radius:4px}
@@ -121,10 +149,10 @@
   .day ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--ink2)}
   .day li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
   .day li b{color:var(--ink);font-weight:600;white-space:nowrap}
-  .day p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
 
   /* сайты */
-  .site{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+  #sitesCard{display:flex;flex-direction:column}
+  .site{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
   .site:first-of-type{border-top:0;padding-top:2px}
   .site:last-of-type{padding-bottom:2px}
   .s-head{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0}
@@ -137,16 +165,16 @@
   .s-state.down{color:var(--bad-ink);font-weight:600} .s-state.slow{color:var(--slow-ink)}
   .s-nums{text-align:right;line-height:1.25;white-space:nowrap}
   .s-nums b{display:block;font-weight:600;font-size:15px}
-  .s-nums span{font-size:12px;color:var(--ink3)}
+  .s-nums span{font-size:13px;color:var(--ink3)}
   .s-head{grid-column:1;grid-row:1} .s-nums{grid-column:2;grid-row:1}
   .bars{grid-column:1/-1;grid-row:2;display:flex;gap:var(--g,3px);height:34px}
-  .bars i{flex:1;min-width:0;border-radius:99px;background:var(--none)}
+  .bars i{flex:1;min-width:0;border-radius:99px;background:var(--none);transition:transform .15s}
   .bars i.has{background:linear-gradient(to bottom,var(--bad) 0 var(--p),var(--ok) var(--p) 100%)}
-  .bars i{transition:transform .15s}
-  .bars i.sel{transform:scaleY(1.24)}
+  .bars i.sel{transform:scaleY(1.2)}
   @media (min-width:900px){
-    .site{grid-template-columns:200px minmax(0,1fr) 176px}
-    .bars{grid-column:2;grid-row:1}
+    .site{grid-template-columns:190px minmax(0,1fr) 112px}
+    .bars{grid-column:2;grid-row:1;align-self:stretch;height:auto;min-height:34px;max-height:84px}
+    .bars i.sel{transform:scaleY(1.12)}
     .s-nums{grid-column:3}
   }
 
@@ -157,36 +185,116 @@
   .inc .dot{align-self:center;width:8px;height:8px;background:var(--ink3);box-shadow:none}
   .inc li.open .dot{background:var(--bad)}
   .inc .who{font-weight:600}
-  .inc .who span{font-weight:400;color:var(--ink2);margin-left:6px}
-  .inc .dur{font-weight:600;white-space:nowrap}
+  .inc .when{grid-column:2/-1;color:var(--ink2)}
+  .inc .dur{grid-column:3;grid-row:1;font-weight:600;white-space:nowrap}
   .inc li.open .dur{color:var(--bad-ink)}
   .inc .why{grid-column:2/-1;font-size:13px;color:var(--ink3);overflow-wrap:anywhere}
+  @media (min-width:900px){
+    .inc li{grid-template-columns:auto 170px 250px minmax(0,1fr) auto;gap:0 14px}
+    .inc .dot{grid-column:1} .inc .who{grid-column:2} .inc .when{grid-column:3} .inc .why{grid-column:4;font-size:14px} .inc .dur{grid-column:5}
+    .inc li > *{grid-row:1}
+  }
   .more{margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--well);font-size:14px;font-weight:500;color:var(--ink2)}
   .empty{margin:0;color:var(--ink2)}
+  #ticker{display:none}
 
-  footer{margin-top:22px;color:var(--ink3);font-size:13px;line-height:1.55;max-width:860px}
-  footer b{color:var(--ink2);font-weight:600}
+  footer{margin-top:18px;color:var(--ink3);font-size:13px;line-height:1.5}
   #err{display:none;background:var(--bad-soft);color:var(--bad-ink);padding:12px 16px;border-radius:14px;margin-bottom:14px}
 
   @media (max-width:560px){
-    .wrap{padding:14px 12px 32px}
-    .card{padding:16px;border-radius:20px}
+    .wrap{padding:14px 12px 28px}
+    .card{padding:16px}
     .hero{gap:16px;padding:18px 16px}
-    .ring{width:96px;height:96px} .ring .mid b{font-size:23px} .ring .mid span{font-size:11px}
+    .ring{width:96px;height:96px} .ring .mid{font-size:23px}
     .seg{width:100%} .seg button{flex:1;padding:8px 6px}
-    .inc .who span{display:block;margin:0}
   }
+
+  /* ════ B: «ситуационный центр» ════ */
+  [data-v="b"] body{
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(48,92,220,.38), transparent 62%),
+      radial-gradient(760px 520px at 96% 22%, rgba(20,150,170,.2), transparent 60%),
+      linear-gradient(rgba(120,160,255,.045) 1px, transparent 1px) 0 0/100% 44px,
+      linear-gradient(90deg, rgba(120,160,255,.045) 1px, transparent 1px) 0 0/44px 100%,
+      #060A1A;
+    background-attachment:fixed;
+  }
+  [data-v="b"] .card,[data-v="b"] .kpi,[data-v="b"] .seg{border:1px solid rgba(120,170,255,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  [data-v="b"] .card::before{content:"";position:absolute;left:-1px;top:-1px;width:54px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  [data-v="b"] .brand{text-transform:uppercase;letter-spacing:.12em;font-size:14px}
+  [data-v="b"] #clock{display:block;margin-right:auto;padding-left:14px;border-left:1px solid var(--line);color:var(--gold);font-weight:500;letter-spacing:.06em}
+  [data-v="b"] .card h2,[data-v="b"] .kpi .l{text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--gold);font-weight:600}
+  [data-v="b"] .card h2 small{color:var(--ink3);letter-spacing:.04em}
+  [data-v="b"] .hero h1{font-weight:600;letter-spacing:.005em}
+  [data-v="b"] .kpi .v{font-weight:600;font-size:26px;letter-spacing:.01em}
+  [data-v="b"] .ring path{filter:drop-shadow(0 0 6px currentColor)}
+  [data-v="b"] .ring .up{color:var(--ok)} [data-v="b"] .ring .down{color:var(--bad)} [data-v="b"] .ring .slow{color:var(--slow)}
+  [data-v="b"] .ring .orbit{display:block;fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:1.5 6;stroke-linecap:round;opacity:.75;transform-origin:60px 60px;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  [data-v="b"] .ring{margin:8px}
+  [data-v="b"] .d-ok{box-shadow:inset 0 0 0 1px rgba(55,214,192,.35)}
+  [data-v="b"] .d-b3{box-shadow:0 0 16px rgba(255,107,74,.55)}
+  [data-v="b"] .d-none{box-shadow:inset 0 0 0 1px var(--line)}
+  [data-v="b"] .bars i{border-radius:3px}
+  [data-v="b"] .bars i.has{box-shadow:0 0 8px rgba(55,214,192,.28)}
+  [data-v="b"] .dot.up{box-shadow:0 0 10px var(--ok)}
+  [data-v="b"] .dot.down{box-shadow:0 0 12px var(--bad)}
+  [data-v="b"] .seg button[aria-pressed="true"]{background:var(--gold);color:#1A1200;font-weight:600}
+  [data-v="b"] #ticker{display:block;margin-top:14px;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;color:var(--ink2);font-size:13px;letter-spacing:.03em;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  [data-v="b"] #ticker div{display:inline-block;padding-left:100%;animation:tick 70s linear infinite}
+  [data-v="b"] #ticker b{color:var(--gold);font-weight:600;margin:0 6px 0 28px}
+  @keyframes tick{to{transform:translateX(-100%)}}
+
+  /* ════ C: «скетч» ════ */
+  [data-v="c"] .card::before,[data-v="c"] .kpi::before,[data-v="c"] .seg::before,[data-v="c"] .cal button::before,[data-v="c"] .day::before{
+    content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:inherit;filter:url(#rough);pointer-events:none}
+  [data-v="c"] .seg{position:relative;padding:5px}
+  [data-v="c"] .seg button[aria-pressed="true"]{background:var(--hatch-ok),#fff;color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+  [data-v="c"] .brand i{border-radius:3px;transform:rotate(8deg);box-shadow:none;border:2px solid var(--ink)}
+  [data-v="c"] .hero h1,[data-v="c"] .kpi .v,[data-v="c"] .ring .mid{font-weight:700;letter-spacing:0}
+  [data-v="c"] .hero h1 em{color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--tone) 55%,transparent) 62%)}
+  [data-v="c"] .ring svg{filter:url(#rough)}
+  [data-v="c"] .ring path{stroke-width:9}
+  [data-v="c"] .ring .orbit{display:block;fill:none;stroke:var(--ink);stroke-width:2}
+  [data-v="c"] .kpi .l i{border:1.5px solid var(--ink);width:11px;height:11px}
+  [data-v="c"] .cal button::before{border-width:1.5px}
+  [data-v="c"] .cal button{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+  [data-v="c"] .cal button[aria-pressed="true"]{box-shadow:none}
+  [data-v="c"] .cal button[aria-pressed="true"]::before{border-width:3.5px}
+  [data-v="c"] .d-ok,[data-v="c"] .legend .d-ok{background:var(--hatch-ok),#fff}
+  [data-v="c"] .d-b1,[data-v="c"] .legend .d-b1{background:var(--hatch-bad),#fff;color:var(--ink)}
+  [data-v="c"] .d-b2,[data-v="c"] .legend .d-b2{background:var(--hatch-bad2),#fff;color:var(--ink)}
+  [data-v="c"] .d-b3,[data-v="c"] .legend .d-b3{background:var(--bad)}
+  [data-v="c"] .d-none{box-shadow:none;color:var(--ink3)} [data-v="c"] .cal .d-none::before{border-style:dashed;border-color:var(--ink3)}
+  [data-v="c"] .legend i{border:1.5px solid var(--ink);border-radius:3px}
+  [data-v="c"] .legend .d-none{box-shadow:none;border-style:dashed;border-color:var(--ink3)}
+  [data-v="c"] .day{position:relative;background:none}
+  [data-v="c"] .day::before{border-width:1.5px;border-style:dashed}
+  [data-v="c"] .bars{filter:url(#rough2)}
+  [data-v="c"] .bars i{border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+  [data-v="c"] .bars i.has{background:linear-gradient(to bottom,var(--bad) 0 var(--p),transparent var(--p)),var(--hatch-ok),#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+  [data-v="c"] .dot{border:1.5px solid var(--ink)}
+  [data-v="c"] .dot.down{box-shadow:none}
+  [data-v="c"] .site,[data-v="c"] .inc li{border-top-style:dashed;border-top-color:var(--ink3)}
+  [data-v="c"] .more{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+  [data-v="c"] .hero.bad .ring::after{display:none}
+
   @media (prefers-reduced-motion: reduce){
     .ring path{animation:none;stroke-dashoffset:0}
-    .hero.bad .ring::after{animation:none}
+    .hero.bad .ring::after,[data-v="b"] .ring .orbit,[data-v="b"] #ticker div{animation:none}
+    [data-v="b"] #ticker div{padding-left:0}
     .cal button,.bars i{transition:none}
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <div class="wrap">
   <div class="bar">
     <div class="brand" id="brand"><i></i>Доступность сайтов</div>
+    <div id="clock"></div>
     <div class="seg" id="seg" role="group" aria-label="Период">
       <button data-p="7">7 дней</button><button data-p="30">30 дней</button><button data-p="90">90 дней</button>
     </div>
@@ -197,31 +305,24 @@
     <div class="kpis" id="kpis"></div>
   </div>
   <div class="cols">
-    <div class="col">
-      <section class="card" id="calCard"></section>
-    </div>
-    <div class="col">
-      <section class="card" id="sitesCard"></section>
-      <section class="card" id="incCard"></section>
-    </div>
+    <section class="card" id="calCard"></section>
+    <section class="card" id="sitesCard"></section>
   </div>
-  <footer>
-    Сайты проверяются каждые 30 минут из дата-центра GitHub (США) — это взгляд снаружи, а не из России.
-    <b>Работает</b> — главная страница открылась полностью. <b>Медленно</b> — открылась, но дольше 5 секунд.
-    <b>Не работает</b> — ошибка, нет ответа за 30 секунд или вместо сайта пришла заглушка; перед таким вердиктом запрос повторяется.
-    Упавший сайт перепроверяется каждую минуту, пока не поднимется. Простой считается от первой неудачной проверки до первой удачной,
-    общий простой — время, когда не работал хотя бы один сайт. Время местное, UTC+5 (Москва +2 ч). История хранится 90 дней.
-  </footer>
+  <section class="card" id="incCard"></section>
+  <div id="ticker"><div></div></div>
+  <footer>Проверка каждые 30 минут с серверов GitHub в США, упавший сайт — каждую минуту. Время местное, UTC+5.</footer>
 </div>
 <script>
 const TZ = 'Asia/Yekaterinburg';            // UTC+5, Москва +2 ч — часовой пояс пользователя
 const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const STATE = {up:'Работает', slow:'Медленно', down:'Не работает', unknown:'Ещё не проверялся'};
 const INC_SHOWN = 6;
+const VAR = document.documentElement.dataset.v;
 let D = null, period = 30, selDay = null, incAll = false;
 try{ const p = +localStorage.getItem('uptime-period'); if([7,30,90].includes(p)) period = p; }catch(e){}
 
 const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtT = t => new Date(t).toLocaleTimeString('ru-RU',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
 function fmtDM(t){ const p = new Intl.DateTimeFormat('ru-RU',{timeZone:TZ,day:'numeric',month:'numeric'}).formatToParts(new Date(t));
@@ -248,7 +349,7 @@ const dayClass = (down,obs) => !obs ? 'd-none' : !down ? 'd-ok' : down < 60 ? 'd
 function ring(sites){
   const n = sites.length, step = 360/n, gap = n > 1 ? 18 : 0.01, R = 50;
   const pt = a => { const r = (a-90)*Math.PI/180; return (60+R*Math.cos(r)).toFixed(2)+' '+(60+R*Math.sin(r)).toFixed(2); };
-  return '<svg viewBox="0 0 120 120" role="img" aria-label="Состояние сайтов">' + sites.map((s,i)=>{
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="Состояние сайтов"><circle class="orbit" cx="60" cy="60" r="' + (VAR==='b' ? 64 : 39) + '"/>' + sites.map((s,i)=>{
     const a = i*step + gap/2, b = (i+1)*step - gap/2;
     return `<path class="${s.state}" pathLength="1" style="animation-delay:${i*70}ms" d="M ${pt(a)} A ${R} ${R} 0 ${b-a>180?1:0} 1 ${pt(b)}"><title>${esc(s.name)} — ${STATE[s.state]||''}</title></path>`;
   }).join('') + '</svg>';
@@ -278,17 +379,17 @@ function renderHero(){
   const nextAt = Math.ceil((now+1)/1800000)*1800000;
   const meta = age > 50
     ? `<p class="meta stale">Данные не обновлялись с ${fmtDT(D.generated)} — похоже, проверка остановилась</p>`
-    : `<p class="meta">Проверено в ${fmtT(D.generated)} · следующая проверка всех сайтов в ${fmtT(nextAt)}</p>`;
+    : `<p class="meta">Проверено в ${fmtT(D.generated)}, следующая в ${fmtT(nextAt)}</p>`;
   const hero = $('hero');
   const redraw = hero.dataset.sig !== S.map(s=>s.state).join();
   hero.className = 'card hero ' + cls;
   if(redraw){ hero.dataset.sig = S.map(s=>s.state).join();
-    hero.innerHTML = `<div class="ring">${ring(S)}<div class="mid"><b>${okN}/${S.length}</b><span>работают</span></div></div><div class="txt"></div>`; }
+    hero.innerHTML = `<div class="ring">${ring(S)}<div class="mid">${okN}/${S.length}</div></div><div class="txt"></div>`; }
   hero.querySelector('.txt').innerHTML = `<h1>${h}</h1><p class="sub">${sub}</p>${meta}`;
-  const tone = getComputedStyle(hero).getPropertyValue('--tone').trim();
+  const tone = css(down.length ? '--bad' : slow.length ? '--slow' : '--ok');
   $('brand').style.setProperty('--tone', tone);
   document.title = down.length ? 'Не работает: ' + down.map(s=>s.name).join(', ') : 'Доступность сайтов';
-  $('fav').href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='${down.length?'#FF5A5F':slow.length?'#F4B43A':'#10C28A'}'/></svg>`);
+  $('fav').href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='${tone}'/></svg>`);
 }
 
 function render(){
@@ -301,9 +402,9 @@ function render(){
   // три числа за период
   let okDays = 0, badDays = 0;
   for(let i = from; i < N; i++){ if(!D.all.obs[i]) continue; D.all.down[i] ? badDays++ : okDays++; }
-  const total = sum(D.all.down, from), seen = okDays + badDays;
+  const total = sum(D.all.down, from);
   $('kpis').innerHTML =
-    `<div class="kpi"><div class="l" style="--c:var(--ok)"><i></i>Дней без сбоев</div><div class="v">${okDays} <small>из ${seen}</small></div></div>
+    `<div class="kpi"><div class="l" style="--c:var(--ok)"><i></i>Дней без сбоев</div><div class="v">${okDays} <small>из ${okDays + badDays}</small></div></div>
      <div class="kpi"><div class="l" style="--c:var(--bad)"><i></i>Дней со сбоями</div><div class="v">${badDays}</div></div>
      <div class="kpi"><div class="l" style="--c:var(--ink)"><i></i>Общий простой</div><div class="v">${fmtMin(total)}</div></div>`;
 
@@ -318,15 +419,12 @@ function render(){
   }
   const sd = selDay, sDown = D.all.down[sd], sObs = D.all.obs[sd];
   const rowsDay = D.sites.filter(s=>s.down[sd]).map(s=>`<li>${esc(s.name)}<b>${fmtMin(s.down[sd])}</b></li>`).join('');
-  const dayBody = !sObs ? '<p>В этот день проверок не было.</p>'
-    : !sDown ? `<p>Все сайты работали${sd === N-1 ? ' — день ещё идёт' : ' весь день'}.</p>`
-    : `<ul>${rowsDay}</ul>`;
-  $('calCard').innerHTML = `<h2>Календарь <small>нажмите на день</small></h2><div class="cal">${cal}</div>
-    <div class="legend"><span><i class="d-ok"></i>без сбоев</span><span><i class="d-b1"></i>до 1 ч</span><span><i class="d-b2"></i>1–6 ч</span><span><i class="d-b3"></i>от 6 ч</span><span><i class="d-none"></i>нет данных</span></div>
-    <div class="day"><div class="h">${dayLong(D.days[sd])}<span class="${!sObs?'':sDown?'bad':'ok'}">${!sObs ? '' : sDown ? 'простой ' + fmtMin(sDown) : 'без сбоев'}</span></div>${dayBody}</div>`;
+  $('calCard').innerHTML = `<h2>Календарь</h2><div class="cal">${cal}</div>
+    <div class="legend"><span><i class="d-ok"></i>без сбоев</span><span><i class="d-b1"></i>до 1 ч</span><span><i class="d-b2"></i>1–6 ч</span><span><i class="d-b3"></i>от 6 ч</span></div>
+    <div class="day"><div class="h">${dayLong(D.days[sd])}<span class="${!sObs?'':sDown?'bad':'ok'}">${!sObs ? 'нет данных' : sDown ? 'простой ' + fmtMin(sDown) : 'без сбоев'}</span></div>${sDown ? `<ul>${rowsDay}</ul>` : ''}</div>`;
 
-  // сайты: столбик на день, красная часть — доля простоя
-  $('sitesCard').innerHTML = `<h2>Сайты <small>столбик — один день, красное — простой</small></h2>` + D.sites.map(s=>{
+  // сайты: столбик на день, сверху — доля простоя
+  $('sitesCard').innerHTML = `<h2>Сайты</h2>` + D.sites.map(s=>{
     const dn = sum(s.down, from), ob = sum(s.obs, from);
     let bars = '';
     for(let i = from; i < N; i++){
@@ -339,7 +437,7 @@ function render(){
     return `<div class="site">
       <div class="s-head"><span class="dot ${s.state}"></span><a class="s-name" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><span class="s-state ${s.state}">${st}</span></div>
       <div class="bars" style="--g:${period>60?1:period>20?3:6}px">${bars}</div>
-      <div class="s-nums"><b>${ob ? (dn ? fmtMin(dn) : 'без сбоев') : '—'}</b><span>${ob ? (dn ? 'простой · ' : '') + 'работал ' + pct(dn,ob) : 'данных пока нет'}</span></div>
+      <div class="s-nums"><b>${ob ? (dn ? fmtMin(dn) : 'без сбоев') : '—'}</b><span>${ob ? pct(dn,ob) : ''}</span></div>
     </div>`;
   }).join('');
 
@@ -347,15 +445,15 @@ function render(){
   const t0 = +dayDate(D.days[from]) - 5*3600000;
   const inc = D.sites.flatMap(s=>s.incidents.map(i=>({...i, name:s.name}))).filter(i=>new Date(i.end) >= t0)
                .sort((a,b)=>a.start < b.start ? 1 : -1);
+  const when = i => { const same = fmtDM(i.start) === fmtDM(i.end);
+    return i.resolved ? fmtDT(i.start) + ' – ' + (same ? fmtT(i.end) : fmtDT(i.end)) : 'с ' + fmtDT(i.start) + ', продолжается'; };
+  const mins = i => i.resolved ? i.min : (Date.now() - new Date(i.start))/60000;
   const shown = incAll ? inc : inc.slice(0, INC_SHOWN);
-  $('incCard').innerHTML = `<h2>Сбои <small>${inc.length ? inc.length + ' за ' + period + ' ' + plural(period,['день','дня','дней']) : ''}</small></h2>` + (inc.length
-    ? '<ul class="inc">' + shown.map(i=>{
-        const same = fmtDM(i.start) === fmtDM(i.end);
-        const when = i.resolved ? fmtDT(i.start) + ' – ' + (same ? fmtT(i.end) : fmtDT(i.end)) : 'с ' + fmtDT(i.start) + ', продолжается';
-        const m = i.resolved ? i.min : (Date.now() - new Date(i.start))/60000;
-        return `<li class="${i.resolved?'':'open'}"><span class="dot"></span><div class="who">${esc(i.name)}<span>${when}</span></div><div class="dur">${fmtMin(m)}</div>${i.err?`<div class="why">${esc(i.err)}</div>`:''}</li>`;
-      }).join('') + '</ul>' + (inc.length > INC_SHOWN ? `<button class="more" id="more">${incAll ? 'Свернуть' : 'Показать все ' + inc.length}</button>` : '')
+  $('incCard').innerHTML = `<h2>Сбои <small>${inc.length || ''}</small></h2>` + (inc.length
+    ? '<ul class="inc">' + shown.map(i=>`<li class="${i.resolved?'':'open'}"><span class="dot"></span><div class="who">${esc(i.name)}</div><div class="when">${when(i)}</div><div class="why">${esc(i.err||'')}</div><div class="dur">${fmtMin(mins(i))}</div></li>`).join('')
+      + '</ul>' + (inc.length > INC_SHOWN ? `<button class="more" id="more">${incAll ? 'Свернуть' : 'Показать все ' + inc.length}</button>` : '')
     : '<p class="empty">За этот период сбоев не было.</p>');
+  if(VAR === 'b') document.querySelector('#ticker div').innerHTML = inc.slice(0, 12).map(i=>`<b>${esc(i.name)}</b>${when(i)} · ${fmtMin(mins(i))}`).join('') || 'Сбоев за период не было';
 }
 
 document.addEventListener('click', e=>{
@@ -375,6 +473,7 @@ async function load(){
 load();
 setInterval(load, 2*60*1000);                 // свежие данные
 setInterval(()=>{ if(D) renderHero(); }, 30*1000);   // «простой N мин» и время следующей проверки идут по часам
+if(VAR === 'b'){ const tick = () => $('clock').textContent = fmtDM(Date.now()) + ' · ' + new Date().toLocaleTimeString('ru-RU',{timeZone:TZ}); tick(); setInterval(tick, 1000); }
 </script>
 </body>
 </html>
