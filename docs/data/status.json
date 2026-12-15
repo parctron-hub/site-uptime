@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T19:00:01Z",
+ "generated": "2026-12-15T19:30:00Z",
  "interval_min": 30,
  "fast_sec": 60,
  "rules": {
@@ -282,7 +282,7 @@
    1440,
    1440,
    1440,
-   0
+   30
   ]
  },
  "sites": [
@@ -296,13 +296,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 2009,
-    "bytes": 476691,
+    "ms": 1863,
+    "bytes": 476727,
     "err": "",
-    "t": "2026-12-15T19:00:01Z"
+    "t": "2026-12-15T19:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2630,
+   "avg_ms_24h": 2616,
    "down": [
     0,
     0,
@@ -485,7 +485,7 @@
     1440,
     1440,
     1440,
-    0
+    30
    ],
    "incidents": [
     {
@@ -697,19 +697,19 @@
    "id": "fenix-siz",
    "name": "fenix-siz.ru",
    "url": "https://fenix-siz.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "fenix-siz",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 5139,
-    "bytes": 352978,
+    "ms": 2082,
+    "bytes": 352968,
     "err": "",
-    "t": "2026-12-15T19:00:01Z"
+    "t": "2026-12-15T19:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3037,
+   "avg_ms_24h": 3019,
    "down": [
     0,
     0,
@@ -892,7 +892,7 @@
     1440,
     1440,
     1440,
-    0
+    30
    ],
    "incidents": [
     {
@@ -977,10 +977,10 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3433,
+    "ms": 3465,
     "bytes": 766393,
     "err": "",
-    "t": "2026-12-15T19:00:01Z"
+    "t": "2026-12-15T19:30:00Z"
    },
    "down_since": null,
    "avg_ms_24h": 3466,
@@ -1166,7 +1166,7 @@
     1440,
     1440,
     1440,
-    0
+    30
    ],
    "incidents": [
     {
@@ -1210,16 +1210,16 @@
    "id": "csb-fenix",
    "name": "csb-fenix.ru",
    "url": "https://csb-fenix.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "csb-fenix",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 5156,
+    "ms": 4634,
     "bytes": 771583,
     "err": "",
-    "t": "2026-12-15T19:00:01Z"
+    "t": "2026-12-15T19:30:00Z"
    },
    "down_since": null,
    "avg_ms_24h": 4675,
@@ -1405,7 +1405,7 @@
     1440,
     1440,
     1440,
-    0
+    30
    ],
    "incidents": [
     {
@@ -1448,13 +1448,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1690,
+    "ms": 1702,
     "bytes": 312151,
     "err": "",
-    "t": "2026-12-15T19:00:01Z"
+    "t": "2026-12-15T19:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 1511,
+   "avg_ms_24h": 1521,
    "down": [
     0,
     0,
@@ -1637,7 +1637,7 @@
     0,
     0,
     457,
-    0
+    30
    ],
    "incidents": []
   }
