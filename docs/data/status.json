@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T11:00:00Z",
+ "generated": "2026-12-15T11:22:34Z",
  "interval_min": 30,
  "fast_sec": 60,
  "rules": {
@@ -282,7 +282,7 @@
    1440,
    1440,
    1440,
-   960
+   983
   ]
  },
  "sites": [
@@ -296,13 +296,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1878,
-    "bytes": 476671,
+    "ms": 1567,
+    "bytes": 476691,
     "err": "",
-    "t": "2026-12-15T11:00:00Z"
+    "t": "2026-12-15T11:22:34Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2621,
+   "avg_ms_24h": 2635,
    "down": [
     0,
     0,
@@ -485,7 +485,7 @@
     1440,
     1440,
     1440,
-    960
+    983
    ],
    "incidents": [
     {
@@ -697,19 +697,19 @@
    "id": "fenix-siz",
    "name": "fenix-siz.ru",
    "url": "https://fenix-siz.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "fenix-siz",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 7847,
-    "bytes": 352979,
+    "ms": 2783,
+    "bytes": 352963,
     "err": "",
-    "t": "2026-12-15T11:00:00Z"
+    "t": "2026-12-15T11:22:34Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3123,
+   "avg_ms_24h": 3117,
    "down": [
     0,
     0,
@@ -892,7 +892,7 @@
     1440,
     1440,
     1440,
-    960
+    983
    ],
    "incidents": [
     {
@@ -977,13 +977,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3511,
+    "ms": 2918,
     "bytes": 766393,
     "err": "",
-    "t": "2026-12-15T11:00:00Z"
+    "t": "2026-12-15T11:22:34Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3345,
+   "avg_ms_24h": 3322,
    "down": [
     0,
     0,
@@ -1166,7 +1166,7 @@
     1440,
     1440,
     1440,
-    960
+    983
    ],
    "incidents": [
     {
@@ -1216,13 +1216,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 4884,
-    "bytes": 771647,
+    "ms": 4339,
+    "bytes": 771583,
     "err": "",
-    "t": "2026-12-15T11:00:00Z"
+    "t": "2026-12-15T11:22:34Z"
    },
    "down_since": null,
-   "avg_ms_24h": 4669,
+   "avg_ms_24h": 4668,
    "down": [
     0,
     0,
@@ -1405,7 +1405,7 @@
     1440,
     1440,
     1440,
-    960
+    983
    ],
    "incidents": [
     {
@@ -1442,10 +1442,19 @@
    "id": "eurasiacert",
    "name": "eurasiacert.ru",
    "url": "https://eurasiacert.ru/",
-   "state": "unknown",
-   "last": null,
+   "state": "up",
+   "last": {
+    "site": "eurasiacert",
+    "state": "up",
+    "attempts": 1,
+    "code": 200,
+    "ms": 1479,
+    "bytes": 312151,
+    "err": "",
+    "t": "2026-12-15T11:22:34Z"
+   },
    "down_since": null,
-   "avg_ms_24h": null,
+   "avg_ms_24h": 1479,
    "down": [
     0,
     0,
