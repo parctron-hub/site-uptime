@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T08:00:01Z",
+ "generated": "2026-12-16T08:30:01Z",
  "interval_min": 30,
  "fast_sec": 60,
  "rules": {
@@ -190,7 +190,7 @@
    0,
    0,
    0,
-   90
+   120
   ],
   "obs": [
    0,
@@ -282,7 +282,7 @@
    1440,
    1440,
    1440,
-   780
+   810
   ]
  },
  "sites": [
@@ -296,13 +296,13 @@
     "state": "down",
     "attempts": 2,
     "code": 403,
-    "ms": 775,
+    "ms": 773,
     "bytes": 1606,
     "err": "HTTP 403",
-    "t": "2026-12-16T08:00:01Z"
+    "t": "2026-12-16T08:30:01Z"
    },
    "down_since": "2026-12-16T06:30:01Z",
-   "avg_ms_24h": 3407,
+   "avg_ms_24h": 3424,
    "down": [
     0,
     0,
@@ -393,7 +393,7 @@
     0,
     0,
     0,
-    90
+    120
    ],
    "obs": [
     0,
@@ -485,13 +485,13 @@
     1440,
     1440,
     1440,
-    780
+    810
    ],
    "incidents": [
     {
      "start": "2026-12-16T06:30:01Z",
-     "end": "2026-12-16T08:00:01Z",
-     "min": 90,
+     "end": "2026-12-16T08:30:01Z",
+     "min": 120,
      "err": "HTTP 403",
      "resolved": false
     },
@@ -704,19 +704,19 @@
    "id": "fenix-siz",
    "name": "fenix-siz.ru",
    "url": "https://fenix-siz.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "fenix-siz",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 5305,
+    "ms": 2986,
     "bytes": 352979,
     "err": "",
-    "t": "2026-12-16T08:00:01Z"
+    "t": "2026-12-16T08:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3226,
+   "avg_ms_24h": 3247,
    "down": [
     0,
     0,
@@ -899,7 +899,7 @@
     1440,
     1440,
     1440,
-    780
+    810
    ],
    "incidents": [
     {
@@ -984,13 +984,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3595,
+    "ms": 3520,
     "bytes": 766393,
     "err": "",
-    "t": "2026-12-16T08:00:01Z"
+    "t": "2026-12-16T08:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3508,
+   "avg_ms_24h": 3509,
    "down": [
     0,
     0,
@@ -1173,7 +1173,7 @@
     1440,
     1440,
     1440,
-    780
+    810
    ],
    "incidents": [
     {
@@ -1217,19 +1217,19 @@
    "id": "csb-fenix",
    "name": "csb-fenix.ru",
    "url": "https://csb-fenix.ru/",
-   "state": "up",
+   "state": "slow",
    "last": {
     "site": "csb-fenix",
-    "state": "up",
+    "state": "slow",
     "attempts": 1,
     "code": 200,
-    "ms": 4773,
+    "ms": 5078,
     "bytes": 771583,
     "err": "",
-    "t": "2026-12-16T08:00:01Z"
+    "t": "2026-12-16T08:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 4664,
+   "avg_ms_24h": 4668,
    "down": [
     0,
     0,
@@ -1412,7 +1412,7 @@
     1440,
     1440,
     1440,
-    780
+    810
    ],
    "incidents": [
     {
@@ -1455,13 +1455,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 2121,
+    "ms": 2097,
     "bytes": 312151,
     "err": "",
-    "t": "2026-12-16T08:00:01Z"
+    "t": "2026-12-16T08:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2436,
+   "avg_ms_24h": 2429,
    "down": [
     0,
     0,
@@ -1644,7 +1644,7 @@
     0,
     0,
     457,
-    780
+    810
    ],
    "incidents": []
   }
