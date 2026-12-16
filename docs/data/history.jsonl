@@ -12690,3 +12690,8 @@
 {"site": "eurasiacert", "state": "up", "attempts": 1, "code": 200, "ms": 1548, "bytes": 312151, "err": "", "t": "2026-12-16T04:00:01Z"}
 {"site": "fenix-siz", "state": "up", "attempts": 1, "code": 200, "ms": 3558, "bytes": 352986, "err": "", "t": "2026-12-16T04:00:01Z"}
 {"site": "ncarus", "state": "up", "attempts": 1, "code": 200, "ms": 3297, "bytes": 766393, "err": "", "t": "2026-12-16T04:00:01Z"}
+{"site": "centrfenix", "state": "slow", "attempts": 1, "code": 200, "ms": 8653, "bytes": 476727, "err": "", "t": "2026-12-16T04:30:01Z"}
+{"site": "csb-fenix", "state": "up", "attempts": 1, "code": 200, "ms": 4442, "bytes": 771583, "err": "", "t": "2026-12-16T04:30:01Z"}
+{"site": "eurasiacert", "state": "up", "attempts": 1, "code": 200, "ms": 1464, "bytes": 312151, "err": "", "t": "2026-12-16T04:30:01Z"}
+{"site": "fenix-siz", "state": "up", "attempts": 1, "code": 200, "ms": 1550, "bytes": 352963, "err": "", "t": "2026-12-16T04:30:01Z"}
+{"site": "ncarus", "state": "up", "attempts": 1, "code": 200, "ms": 3219, "bytes": 766393, "err": "", "t": "2026-12-16T04:30:01Z"}
