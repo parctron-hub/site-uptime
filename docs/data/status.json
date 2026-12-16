@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T02:00:00Z",
+ "generated": "2026-12-16T02:30:00Z",
  "interval_min": 30,
  "fast_sec": 60,
  "rules": {
@@ -282,7 +282,7 @@
    1440,
    1440,
    1440,
-   420
+   450
   ]
  },
  "sites": [
@@ -290,19 +290,19 @@
    "id": "centrfenix",
    "name": "centrfenix.ru",
    "url": "https://centrfenix.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "centrfenix",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 11630,
+    "ms": 1920,
     "bytes": 476689,
     "err": "",
-    "t": "2026-12-16T02:00:00Z"
+    "t": "2026-12-16T02:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2968,
+   "avg_ms_24h": 2972,
    "down": [
     0,
     0,
@@ -485,7 +485,7 @@
     1440,
     1440,
     1440,
-    420
+    450
    ],
    "incidents": [
     {
@@ -697,19 +697,19 @@
    "id": "fenix-siz",
    "name": "fenix-siz.ru",
    "url": "https://fenix-siz.ru/",
-   "state": "slow",
+   "state": "up",
    "last": {
     "site": "fenix-siz",
-    "state": "slow",
+    "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 8694,
-    "bytes": 352963,
+    "ms": 3570,
+    "bytes": 352968,
     "err": "",
-    "t": "2026-12-16T02:00:00Z"
+    "t": "2026-12-16T02:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3170,
+   "avg_ms_24h": 3198,
    "down": [
     0,
     0,
@@ -892,7 +892,7 @@
     1440,
     1440,
     1440,
-    420
+    450
    ],
    "incidents": [
     {
@@ -977,13 +977,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3360,
+    "ms": 3219,
     "bytes": 766393,
     "err": "",
-    "t": "2026-12-16T02:00:00Z"
+    "t": "2026-12-16T02:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3482,
+   "avg_ms_24h": 3480,
    "down": [
     0,
     0,
@@ -1166,7 +1166,7 @@
     1440,
     1440,
     1440,
-    420
+    450
    ],
    "incidents": [
     {
@@ -1216,13 +1216,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 4443,
+    "ms": 4448,
     "bytes": 771583,
     "err": "",
-    "t": "2026-12-16T02:00:00Z"
+    "t": "2026-12-16T02:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 4675,
+   "avg_ms_24h": 4667,
    "down": [
     0,
     0,
@@ -1405,7 +1405,7 @@
     1440,
     1440,
     1440,
-    420
+    450
    ],
    "incidents": [
     {
@@ -1448,13 +1448,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 1591,
+    "ms": 1508,
     "bytes": 312151,
     "err": "",
-    "t": "2026-12-16T02:00:00Z"
+    "t": "2026-12-16T02:30:00Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2665,
+   "avg_ms_24h": 2632,
    "down": [
     0,
     0,
@@ -1637,7 +1637,7 @@
     0,
     0,
     457,
-    420
+    450
    ],
    "incidents": []
   }
