@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T06:00:00Z",
+ "generated": "2026-12-16T06:30:01Z",
  "interval_min": 30,
  "fast_sec": 60,
  "rules": {
@@ -282,7 +282,7 @@
    1440,
    1440,
    1440,
-   660
+   690
   ]
  },
  "sites": [
@@ -290,19 +290,19 @@
    "id": "centrfenix",
    "name": "centrfenix.ru",
    "url": "https://centrfenix.ru/",
-   "state": "slow",
+   "state": "down",
    "last": {
     "site": "centrfenix",
-    "state": "slow",
-    "attempts": 1,
-    "code": 200,
-    "ms": 18715,
-    "bytes": 476911,
-    "err": "",
-    "t": "2026-12-16T06:00:00Z"
+    "state": "down",
+    "attempts": 2,
+    "code": 403,
+    "ms": 766,
+    "bytes": 1606,
+    "err": "HTTP 403",
+    "t": "2026-12-16T06:30:01Z"
    },
-   "down_since": null,
-   "avg_ms_24h": 3682,
+   "down_since": "2026-12-16T06:30:01Z",
+   "avg_ms_24h": 3329,
    "down": [
     0,
     0,
@@ -485,9 +485,16 @@
     1440,
     1440,
     1440,
-    660
+    690
    ],
    "incidents": [
+    {
+     "start": "2026-12-16T06:30:01Z",
+     "end": "2026-12-16T06:30:01Z",
+     "min": 0,
+     "err": "HTTP 403",
+     "resolved": false
+    },
     {
      "start": "2026-12-11T11:30:00Z",
      "end": "2026-12-11T12:00:01Z",
@@ -703,13 +710,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 2369,
-    "bytes": 352978,
+    "ms": 1805,
+    "bytes": 352963,
     "err": "",
-    "t": "2026-12-16T06:00:00Z"
+    "t": "2026-12-16T06:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3208,
+   "avg_ms_24h": 3176,
    "down": [
     0,
     0,
@@ -892,7 +899,7 @@
     1440,
     1440,
     1440,
-    660
+    690
    ],
    "incidents": [
     {
@@ -977,13 +984,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 3623,
+    "ms": 3569,
     "bytes": 766393,
     "err": "",
-    "t": "2026-12-16T06:00:00Z"
+    "t": "2026-12-16T06:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 3490,
+   "avg_ms_24h": 3492,
    "down": [
     0,
     0,
@@ -1166,7 +1173,7 @@
     1440,
     1440,
     1440,
-    660
+    690
    ],
    "incidents": [
     {
@@ -1216,13 +1223,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 4853,
-    "bytes": 771583,
+    "ms": 4536,
+    "bytes": 771647,
     "err": "",
-    "t": "2026-12-16T06:00:00Z"
+    "t": "2026-12-16T06:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 4647,
+   "avg_ms_24h": 4650,
    "down": [
     0,
     0,
@@ -1405,7 +1412,7 @@
     1440,
     1440,
     1440,
-    660
+    690
    ],
    "incidents": [
     {
@@ -1448,13 +1455,13 @@
     "state": "up",
     "attempts": 1,
     "code": 200,
-    "ms": 2148,
+    "ms": 2147,
     "bytes": 312151,
     "err": "",
-    "t": "2026-12-16T06:00:00Z"
+    "t": "2026-12-16T06:30:01Z"
    },
    "down_since": null,
-   "avg_ms_24h": 2465,
+   "avg_ms_24h": 2458,
    "down": [
     0,
     0,
@@ -1637,7 +1644,7 @@
     0,
     0,
     457,
-    660
+    690
    ],
    "incidents": []
   }
