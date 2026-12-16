@@ -13306,3 +13306,37 @@
 {"site": "eurasiacert", "state": "up", "attempts": 1, "code": 200, "ms": 1335, "bytes": 312609, "err": "", "t": "2026-12-16T15:00:00Z"}
 {"site": "fenix-siz", "state": "up", "attempts": 1, "code": 200, "ms": 4009, "bytes": 353056, "err": "", "t": "2026-12-16T15:00:00Z"}
 {"site": "ncarus", "state": "up", "attempts": 1, "code": 200, "ms": 2945, "bytes": 766393, "err": "", "t": "2026-12-16T15:00:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 472, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:01:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 477, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:02:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 541, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:03:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 482, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:04:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 489, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:05:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 477, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:06:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 534, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:07:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 514, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:08:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 487, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:09:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 521, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:10:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 640, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:11:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 610, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:12:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 486, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:13:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 477, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:14:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 544, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:15:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 393, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:16:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 648, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:17:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 634, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:18:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 523, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:19:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 522, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:20:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 606, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:21:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 470, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:22:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 536, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:23:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 323, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:24:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 547, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:25:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 543, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:26:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 670, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:27:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 491, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:28:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 1, "code": 403, "ms": 297, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:29:00Z"}
+{"site": "centrfenix", "state": "down", "attempts": 2, "code": 403, "ms": 465, "bytes": 1606, "err": "HTTP 403", "t": "2026-12-16T15:30:00Z"}
+{"site": "csb-fenix", "state": "up", "attempts": 1, "code": 200, "ms": 4411, "bytes": 771583, "err": "", "t": "2026-12-16T15:30:00Z"}
+{"site": "eurasiacert", "state": "up", "attempts": 1, "code": 200, "ms": 1451, "bytes": 312609, "err": "", "t": "2026-12-16T15:30:00Z"}
+{"site": "fenix-siz", "state": "up", "attempts": 1, "code": 200, "ms": 1633, "bytes": 353057, "err": "", "t": "2026-12-16T15:30:00Z"}
+{"site": "ncarus", "state": "up", "attempts": 1, "code": 200, "ms": 2860, "bytes": 766393, "err": "", "t": "2026-12-16T15:30:00Z"}
